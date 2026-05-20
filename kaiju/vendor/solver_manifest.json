@@ -1,0 +1,28 @@
+{
+  "project_root": "C:\\Users\\DELL\\Videos\\Kaiju\\kaiju",
+  "vendor_dir": "C:\\Users\\DELL\\Videos\\Kaiju\\kaiju\\vendor",
+  "gmsh": {
+    "target_dir": "C:\\Users\\DELL\\Videos\\Kaiju\\kaiju\\vendor\\gmsh",
+    "version": "4.15.2"
+  },
+  "calculix": {
+    "asset_name": "existing",
+    "asset_url": "",
+    "executable": "C:\\Users\\DELL\\Videos\\Kaiju\\kaiju\\vendor\\calculix\\ccx.exe",
+    "probe": "This is Version 2.23"
+  },
+  "su2": {
+    "asset_name": "existing",
+    "asset_url": "",
+    "version": "",
+    "executable": "C:\\Users\\DELL\\Videos\\Kaiju\\kaiju\\vendor\\su2\\SU2_CFD.exe",
+    "probe": "SU2 v8.5.0 \"Harrier\", The Open-Source CFD Code\nUsage: C:\\Users\\DELL\\Videos\\Kaiju\\kaiju\\vendor\\su2\\_extract\\win64-omp\\bin\\SU2_CFD.exe [OPTIONS] [configfile]\n\nPositionals:\n  configfile TEXT:FILE        A config file.\n\nOptions:\n  -h,--help                   Print this help message and exit\n  -d,--dryrun                 Enable dry run mode.\n                              Only execute preprocessing steps using a dummy geometry.\n  -t,--threads INT            Number of OpenMP threads per MPI rank.\n  --thread_multiple           Request MPI_THREAD_MULTIPLE thread support."
+  },
+  "paraview": {
+    "asset_name": "ParaView-6.1.0-Windows-Python3.12-msvc2017-AMD64.zip",
+    "asset_url": "https://www.paraview.org/files/v6.1/ParaView-6.1.0-Windows-Python3.12-msvc2017-AMD64.zip",
+    "series": "v6.1",
+    "executable": "C:\\Users\\DELL\\Videos\\Kaiju\\kaiju\\vendor\\paraview\\pvpython.exe",
+    "probe": "paraview version 6.1.0"
+  }
+}

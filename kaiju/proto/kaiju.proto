@@ -1,0 +1,266 @@
+syntax = "proto3";
+
+option csharp_namespace = "Kaiju.Proto";
+
+package kaiju.v1;
+
+service KaijuGeometry {
+  rpc CreateSphere(CreateSphereRequest) returns (ShapeReply);
+  rpc CreateBox(CreateBoxRequest) returns (ShapeReply);
+  rpc CreateCylinder(CreateCylinderRequest) returns (ShapeReply);
+  rpc ImportMesh(ImportMeshRequest) returns (ShapeReply);
+  rpc BoolUnion(BoolOperationRequest) returns (ShapeReply);
+  rpc BoolSubtract(BoolOperationRequest) returns (ShapeReply);
+  rpc BoolIntersect(BoolOperationRequest) returns (ShapeReply);
+  rpc Offset(OffsetRequest) returns (ShapeReply);
+  rpc Shell(ShellRequest) returns (ShapeReply);
+  rpc Fillet(FilletRequest) returns (ShapeReply);
+  rpc Smoothen(SmoothenRequest) returns (ShapeReply);
+  rpc RenderImplicit(ImplicitRenderRequest) returns (ShapeReply);
+  rpc IntersectImplicit(ImplicitIntersectionRequest) returns (ShapeReply);
+  rpc CreateLattice(CreateLatticeRequest) returns (ShapeReply);
+  rpc CreateGyroid(CreateGyroidRequest) returns (ShapeReply);
+  rpc ExportSTL(ExportRequest) returns (ExportReply);
+  rpc ExportOpenVDB(ExportRequest) returns (ExportReply);
+  rpc GetProperties(ShapeIdRequest) returns (PropertiesReply);
+  rpc RayCast(RayCastRequest) returns (RayCastReply);
+  rpc ExecuteCommandSequence(ExecuteCommandSequenceRequest) returns (ExecuteCommandSequenceReply);
+}
+
+message Vector3 {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+message Bounds {
+  Vector3 min = 1;
+  Vector3 max = 2;
+}
+
+message MeshData {
+  repeated float vertices = 1 [packed = true];
+  repeated int32 faces = 2 [packed = true];
+}
+
+message ShapeProperties {
+  float volume_cubic_mm = 1;
+  Bounds bounds = 2;
+}
+
+message ShapeReply {
+  string shape_id = 1;
+  string label = 2;
+  MeshData mesh = 3;
+  ShapeProperties properties = 4;
+}
+
+message ShapeIdRequest {
+  string shape_id = 1;
+}
+
+message CreateSphereRequest {
+  Vector3 center = 1;
+  float radius_mm = 2;
+  string label = 3;
+}
+
+message CreateBoxRequest {
+  Vector3 center = 1;
+  float length_mm = 2;
+  float width_mm = 3;
+  float depth_mm = 4;
+  string label = 5;
+}
+
+message CreateCylinderRequest {
+  Vector3 center = 1;
+  float radius_mm = 2;
+  float length_mm = 3;
+  string label = 4;
+}
+
+message ImportMeshRequest {
+  string path = 1;
+  string format = 2;
+  float scale_factor = 3;
+  bool center_on_origin = 4;
+  Vector3 translation_mm = 5;
+  float smoothen_mm = 6;
+  string label = 7;
+}
+
+message BoolOperationRequest {
+  string shape_a_id = 1;
+  string shape_b_id = 2;
+  string label = 3;
+}
+
+message OffsetRequest {
+  string shape_id = 1;
+  float distance_mm = 2;
+  string label = 3;
+}
+
+message ShellRequest {
+  string shape_id = 1;
+  float thickness_mm = 2;
+  float inner_offset_mm = 3;
+  float outer_offset_mm = 4;
+  float smooth_inner_mm = 5;
+  string label = 6;
+}
+
+message FilletRequest {
+  string shape_id = 1;
+  float radius_mm = 2;
+  string label = 3;
+}
+
+message SmoothenRequest {
+  string shape_id = 1;
+  float distance_mm = 2;
+  string label = 3;
+}
+
+enum ImplicitKind {
+  IMPLICIT_KIND_UNSPECIFIED = 0;
+  IMPLICIT_KIND_GYROID = 1;
+  IMPLICIT_KIND_SPHERE = 2;
+  IMPLICIT_KIND_SUPER_ELLIPSOID = 3;
+  IMPLICIT_KIND_SCHWARZ_P = 4;
+  IMPLICIT_KIND_SCHWARZ_D = 5;
+  IMPLICIT_KIND_DIAMOND = 6;
+  IMPLICIT_KIND_LIDINOID = 7;
+  IMPLICIT_KIND_NEOVIUS = 8;
+  IMPLICIT_KIND_IWP = 9;
+  IMPLICIT_KIND_FRD = 10;
+}
+
+enum VariableCellMode {
+  VARIABLE_CELL_MODE_UNSPECIFIED = 0;
+  VARIABLE_CELL_MODE_NONE = 1;
+  VARIABLE_CELL_MODE_AXIAL_X = 2;
+  VARIABLE_CELL_MODE_AXIAL_Y = 3;
+  VARIABLE_CELL_MODE_AXIAL_Z = 4;
+  VARIABLE_CELL_MODE_RADIAL = 5;
+}
+
+message ImplicitSpec {
+  ImplicitKind kind = 1;
+  float unit_size_mm = 2;
+  float wall_thickness_mm = 3;
+  float radius_mm = 4;
+  Vector3 center = 5;
+  float axis_x_mm = 6;
+  float axis_y_mm = 7;
+  float axis_z_mm = 8;
+  float epsilon_1 = 9;
+  float epsilon_2 = 10;
+  float iso_level = 11;
+  bool solid = 12;
+  float min_unit_size_mm = 13;
+  float max_unit_size_mm = 14;
+  VariableCellMode variable_cell_mode = 15;
+}
+
+message ImplicitRenderRequest {
+  ImplicitSpec implicit = 1;
+  Bounds bounds = 2;
+  string label = 3;
+}
+
+message ImplicitIntersectionRequest {
+  string shape_id = 1;
+  ImplicitSpec implicit = 2;
+  string label = 3;
+}
+
+message LatticeSphere {
+  Vector3 center = 1;
+  float radius_mm = 2;
+}
+
+message BeamSegment {
+  Vector3 start = 1;
+  Vector3 end = 2;
+  float start_radius_mm = 3;
+  float end_radius_mm = 4;
+  bool round_cap = 5;
+}
+
+message CreateLatticeRequest {
+  repeated LatticeSphere spheres = 1;
+  repeated BeamSegment beams = 2;
+  string label = 3;
+}
+
+message CreateGyroidRequest {
+  float cell_size_mm = 1;
+  float wall_thickness_mm = 2;
+  float bounding_radius_mm = 3;
+  float box_size_mm = 4;
+  Bounds bounds = 5;
+  string reference_shape_id = 6;
+  Vector3 center = 7;
+  string label = 8;
+}
+
+message ExportRequest {
+  string shape_id = 1;
+  string path = 2;
+}
+
+message ExportReply {
+  string shape_id = 1;
+  string format = 2;
+  string path = 3;
+}
+
+message PropertiesReply {
+  string shape_id = 1;
+  ShapeProperties properties = 2;
+}
+
+message RayCastRequest {
+  string shape_id = 1;
+  Vector3 origin = 2;
+  Vector3 direction = 3;
+}
+
+message RayCastReply {
+  string shape_id = 1;
+  bool hit = 2;
+  Vector3 point = 3;
+  Vector3 normal = 4;
+}
+
+message Command {
+  string type = 1;
+  string params_json = 2;
+}
+
+message CommandStepResult {
+  int32 step = 1;
+  string command_type = 2;
+  string resolved_params_json = 3;
+  oneof payload {
+    ShapeReply shape = 4;
+    ExportReply export_result = 5;
+    PropertiesReply properties = 6;
+    RayCastReply ray_cast = 7;
+  }
+}
+
+message ExecuteCommandSequenceRequest {
+  repeated Command commands = 1;
+}
+
+message ExecuteCommandSequenceReply {
+  bool success = 1;
+  string error = 2;
+  string final_shape_id = 3;
+  MeshData final_mesh = 4;
+  ShapeProperties final_properties = 5;
+  repeated CommandStepResult steps = 6;
+}

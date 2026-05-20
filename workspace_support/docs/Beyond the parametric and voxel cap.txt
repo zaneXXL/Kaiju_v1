@@ -1,0 +1,31 @@
+Beyond the parametric and voxel capabilities, Kaiju possesses a sophisticated suite of Engineering AI and Generative Intelligence systems. These capabilities are designed to act as an "Autonomous Engineer" rather than just a modeling tool.
+
+Here is the breakdown of Kaiju’s non-parametric AI capabilities:
+
+1. GSL (Geometry Script Language) Reasoning
+Kaiju uses a proprietary high-level language called GSL. This is the "brain" of the system:
+
+Logical Translation: It translates complex human intent (e.g., "Make a structurally sound, lightweight heat sink with organic fins") into a sequence of geometric operations.
+Abstract Modeling: The AI "thinks" in operations (Unions, Offsets, Shells) rather than individual vertices, allowing it to reason about the topology of an object.
+2. Autonomous Design Improvement Engine
+This system acts as a real-time "Design Auditor" that analyzes your model as you build it:
+
+Structural Analysis: Detects thin walls that might break and sharp internal corners (stress concentrations) that could fail under load.
+Proportion Optimization: Automatically checks if your design follows aesthetic and functional rules, such as the Golden Ratio, and suggests proportional adjustments.
+Auto-Refinement: It can automatically apply "fillets" (rounding) to reduce stress or "smoothing" to improve aerodynamics without user intervention.
+3. Procedural & Mathematical Intelligence
+Kaiju excels at generating complex geometry that is impossible to model by hand:
+
+L-Systems & Crystal Growth: Generates complex branching structures (like trees or nervous systems) for biological or lightweight engineering.
+Signed Distance Fields (SDF): Uses mathematical fields to create perfectly smooth blends between complex parts.
+Mandelbulbs & Fractals: Can generate high-complexity surfaces for advanced heat exchange or sound dampening.
+Supershapes: Uses a single formula to generate an infinite variety of complex geometric bodies (from spheres to starfish-like gear shapes).
+4. Manufacturability Awareness
+The AI understands the "physics" of the real world:
+
+3D Printing Guardrails: It automatically flags "unsupported overhangs" and features that are too small for a specific printer's resolution.
+Material Intelligence: It knows the difference between the structural needs of Metal vs. Plastic and adjusts its structural recommendations accordingly.
+5. Geometry Reasoner & Multi-Modal Input
+Multi-Step Planning: The AI can generate a 50-step plan to build a complex part (e.g., a turbine blade with internal cooling channels) and then execute that plan autonomously.
+Constraint Reasoning: It can reason about how two parts should connect (e.g., "Align these two cylinders by their central axis and offset them by 10mm") based on the design intent.
+Summary: While FreeCAD provides the "Tools" (the hammer and saw), Kaiju AI provides the "Architect" (the reasoning and optimization) and the "Robot" (the procedural generation).

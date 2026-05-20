@@ -1,0 +1,26 @@
+The LEAP 71 technology stack
+
+At LEAP 71, we have developed a comprehensive, vertically integrated software framework to power Computational Engineering.
+
+At the foundation of this stack is PicoGK, our award-winning high-performance geometry engine—purpose-built to model objects that are difficult or impossible to create with traditional CAD-based systems. PicoGK is the result of our founders’ combined decades of experience in developing technologies for advanced manufacturing.
+
+Building on this geometric core, we are developing Noyron, our Large Computational Engineering Model. Noyron captures the fundamental logic of how complex physical objects are designed—encoding design rules, physics, and manufacturing constraints into a consistent computational framework. Its capabilities are informed by insights drawn from a broad range of produced objects and validated engineering processes.
+
+Noyron serves as the platform for more specialized Computational Engineering Models across different application domains, including aerospace propulsion, thermal management, and electric mobility.
+
+All of our bespoke customer projects are built on this technology stack—combining the robust geometric foundation of PicoGK with the design intelligence of Noyron to create sophisticated, production-ready solutions.
+
+
+
+PicoGK is a robust and compact kernel for building complex computational geometry.
+
+We open-sourced PicoGK in 2023.
+
+Learn more about PicoGK.
+
+
+Noyron is a comprehensive Large Computational Engineering Model.
+
+Noyron abstracts the process of designing physical objects.
+
+Learn more about Noyron,

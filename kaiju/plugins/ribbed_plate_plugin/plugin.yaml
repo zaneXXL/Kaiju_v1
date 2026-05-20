@@ -1,0 +1,6 @@
+name: ribbed_plate_plugin
+version: 0.1.0
+description: Adds a server-safe ribbed cooling plate DIIR class and supporting Kaiju extensions.
+module: __init__.py
+entrypoint: register
+toolset: kaiju-cad

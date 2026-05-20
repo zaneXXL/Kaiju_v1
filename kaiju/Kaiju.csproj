@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    
+    <AssemblyName>Kaiju.VoxelEngine</AssemblyName>
+    <RootNamespace>Kaiju</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Server\**\*.cs" />
+    <Compile Include="Voxel\**\*.cs" />
+    <Compile Include="GeoShape\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="proto\kaiju.proto" GrpcServices="Server" ProtoRoot="proto" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Numerics.Vectors" Version="4.5.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.64.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.64.0" PrivateAssets="All" />
+    <PackageReference Include="Google.Protobuf" Version="3.27.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="vendor\picogk_native\PicoGKnative.dll" CopyToOutputDirectory="PreserveNewest" TargetPath="PicoGKnative.dll" />
+    <None Include="vendor\picogk_native\blosc.dll" CopyToOutputDirectory="PreserveNewest" TargetPath="blosc.dll" />
+    <None Include="vendor\picogk_native\lz4.dll" CopyToOutputDirectory="PreserveNewest" TargetPath="lz4.dll" />
+    <None Include="vendor\picogk_native\tbb12.dll" CopyToOutputDirectory="PreserveNewest" TargetPath="tbb12.dll" />
+    <None Include="vendor\picogk_native\zlib1.dll" CopyToOutputDirectory="PreserveNewest" TargetPath="zlib1.dll" />
+    <None Include="vendor\picogk_native\zstd.dll" CopyToOutputDirectory="PreserveNewest" TargetPath="zstd.dll" />
+  </ItemGroup>
+
+  <Target Name="CopyPicoGkRuntimeAlias" AfterTargets="Build">
+    <Copy SourceFiles="vendor\picogk_native\PicoGKnative.dll"
+          DestinationFiles="$(OutDir)picogk.1.7.dll"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

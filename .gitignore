@@ -1,0 +1,23 @@
+# Local editor/runtime noise
+.vscode/
+.idea/
+*.log
+*.tmp
+*.cache
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+
+# Node
+**/node_modules/
+**/dist/
+
+# .NET
+**/bin/
+**/obj/
+
+# Local git metadata from nested workspaces
+**/.git/

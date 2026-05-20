@@ -1,0 +1,35 @@
+Home
+News
+Gallery
+About
+Contact Us
+
+Home
+News
+Gallery
+About
+Contact Us
+Noyron — a foundational
+Large Computational Engineering Model
+
+Noyron is LEAP 71’s foundational computational model for engineering. It encodes expert domain knowledge and logic, physics, such as thermal models, rules about manufacturing processes, and related data in one coherent framework for general engineering.
+
+Noyron is proprietary software, developed by LEAP 71. It constantly grows in capability with every insight gained from designing and manufacturing highly elaborate machinery.
+
+Noyron relies on PicoGK our open-source kernel for the robust creation of complex geometry.
+
+Noyron forms the basis of several more specialized Computational Engineering Models (CEM) created by LEAP 71, among them, Noyron RP for rocket motors, Noyron EA for electromagnetic actuation and locomotion, and Noyron HX for heat exchanger design.
+
+
+Beyond geometry
+One of the key outputs of a Computational Engineering Model (CEM), is the geometry of the generated object. 
+
+Noyron, however, also attempts to comprehensively predict the performance of the result.
+
+Given a set of input parameters, Noyron will build a design expected to perform correctly. To achieve this, the Computational Engineering Model attempts to accurately infer physical interactions, including mechanical movements, thermal behavior, and other performance parameters.
+
+Like a human engineer, Noyron aims to build an object that closely matches the desired functionality, based on distilled expert knowledge. The observed behavior, whether from real-world tests or simulations, is then fed back into Noyron to continuously improve the system for future iterations, thus aligning the Computational Engineering Model more closely with reality.
+
+Noyron generates output geometry, manufacturing process parameters and files (such as post processing paths and guide geometry), a summary of predicted performance parameters, numerical fields and physical data for direct transfer to simulation systems. 
+
+Noyron is under constant development and training.

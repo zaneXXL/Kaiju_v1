@@ -1,0 +1,73 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node and frontend outputs
+node_modules/
+gui/node_modules/
+dist/
+gui/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# .NET and build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Logs
+*.log
+
+# Generated geometry, exports, and runtime artifacts
+autonomous_outputs/
+cem_outputs/
+exports/
+import_cache/
+scan_cache/
+scheduler_runs/
+simulation_work/
+phase7_artifacts/
+phase8_artifacts/
+test_output.stl
+
+# Locally staged external solver/runtime bundles
+vendor/calculix/
+vendor/gmsh/
+vendor/paraview/
+vendor/su2/
+
+# Local GUI verification captures
+gui/phase6_complete_smoke.png
+gui/phase6_visibility_probe.png
+
+# Coverage and test artifacts
+coverage/
+htmlcov/
+test-results/
