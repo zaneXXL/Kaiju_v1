@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 var projectRoot = ResolveProjectRoot();
 var smokeOnly = args.Any(arg => string.Equals(arg, "--smoke-only", StringComparison.OrdinalIgnoreCase));
-const int GrpcMessageLimitBytes = 128 * 1024 * 1024;
+var grpcMessageLimitBytes = ResolvePositiveIntEnv("KAIJU_GRPC_MESSAGE_LIMIT_BYTES", 512 * 1024 * 1024);
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +12,8 @@ builder.Logging.AddConsole();
 
 builder.WebHost.ConfigureKestrel(options =>
 {
+    options.Limits.MaxRequestBodySize = grpcMessageLimitBytes;
+
     options.ListenLocalhost(5050, listenOptions =>
     {
         listenOptions.Protocols = HttpProtocols.Http2;
@@ -25,8 +27,8 @@ builder.WebHost.ConfigureKestrel(options =>
 
 builder.Services.AddGrpc(options =>
 {
-    options.MaxReceiveMessageSize = GrpcMessageLimitBytes;
-    options.MaxSendMessageSize = GrpcMessageLimitBytes;
+    options.MaxReceiveMessageSize = grpcMessageLimitBytes;
+    options.MaxSendMessageSize = grpcMessageLimitBytes;
 });
 builder.Services.AddCors(options =>
 {
@@ -65,8 +67,14 @@ if (smokeOnly)
     return;
 }
 
-Console.WriteLine("GeometryServer listening on gRPC http://localhost:5050 and mesh preview http://localhost:5052");
+Console.WriteLine($"GeometryServer listening on gRPC http://localhost:5050 and mesh preview http://localhost:5052 (gRPC limit: {grpcMessageLimitBytes / (1024 * 1024)} MB)");
 await app.RunAsync();
+
+static int ResolvePositiveIntEnv(string name, int fallback)
+{
+    var raw = Environment.GetEnvironmentVariable(name);
+    return int.TryParse(raw, out var parsed) && parsed > 0 ? parsed : fallback;
+}
 
 static string ResolveProjectRoot()
 {

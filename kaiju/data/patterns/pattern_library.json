@@ -1,0 +1,130 @@
+{
+  "version": "phase7.pattern_library.v1",
+  "patterns": [
+    {
+      "id": "pattern_structural_ribs",
+      "name": "Ribbed load path",
+      "category": "structural",
+      "description": "Add ribs along the primary load path when stress or displacement is high.",
+      "applicable_when": {
+        "keywords": [
+          "bracket",
+          "load",
+          "stress",
+          "fixture"
+        ],
+        "max_safety_factor": 1.6
+      },
+      "recommended_actions": [
+        {
+          "action": "increase_rib_count",
+          "value": 2
+        },
+        {
+          "action": "align_ribs_to_load_path",
+          "value": true
+        }
+      ],
+      "evidence": [],
+      "success_score": 0.72,
+      "created_at": "2026-05-27T08:21:12.597900+00:00",
+      "updated_at": "2026-05-27T08:21:12.597900+00:00"
+    },
+    {
+      "id": "pattern_lightweight_lattice",
+      "name": "Gyroid weight saver",
+      "category": "lightweight",
+      "description": "Use a gyroid infill or lattice after the safety factor is comfortably above target.",
+      "applicable_when": {
+        "keywords": [
+          "lightweight",
+          "mass",
+          "drone",
+          "aerospace"
+        ],
+        "min_safety_factor": 1.8
+      },
+      "recommended_actions": [
+        {
+          "action": "add_lattice",
+          "type": "gyroid",
+          "density": 0.22
+        },
+        {
+          "action": "reduce_wall_thickness_percent",
+          "value": 8
+        }
+      ],
+      "evidence": [],
+      "success_score": 0.68,
+      "created_at": "2026-05-27T08:21:12.597900+00:00",
+      "updated_at": "2026-05-27T08:21:12.597900+00:00"
+    },
+    {
+      "id": "pattern_thermal_channels",
+      "name": "Counterflow thermal channels",
+      "category": "thermal",
+      "description": "Prefer repeated counterflow passages for heat exchanger style prompts.",
+      "applicable_when": {
+        "keywords": [
+          "thermal",
+          "heat",
+          "cooling",
+          "exchanger",
+          "fluid"
+        ]
+      },
+      "recommended_actions": [
+        {
+          "action": "add_parallel_channels",
+          "count": 6
+        },
+        {
+          "action": "increase_surface_area",
+          "method": "fins"
+        }
+      ],
+      "evidence": [],
+      "success_score": 0.64,
+      "created_at": "2026-05-27T08:21:12.597900+00:00",
+      "updated_at": "2026-05-27T08:21:12.597900+00:00"
+    },
+    {
+      "id": "learned_lightweight_shape_005",
+      "name": "Lightweight success from shape_005",
+      "category": "lightweight",
+      "description": "Learned lightweight pattern from simulation result for shape_005.",
+      "applicable_when": {
+        "keywords": [
+          "lightweight",
+          "shape_005"
+        ],
+        "min_safety_factor": 11.978
+      },
+      "recommended_actions": [
+        {
+          "action": "reduce_mass",
+          "method": "lattice_or_pockets",
+          "confidence": 0.9
+        },
+        {
+          "action": "maintain_min_safety_factor",
+          "value": 1.5
+        }
+      ],
+      "evidence": [
+        {
+          "design_id": "shape_005",
+          "safety_factor": 15.97,
+          "max_stress_mpa": 0.0,
+          "displacement_mm": 0.0,
+          "source": "fea_result",
+          "created_at": "2026-05-30T17:25:09.705901+00:00"
+        }
+      ],
+      "success_score": 0.95,
+      "created_at": "2026-05-30T17:25:09.705901+00:00",
+      "updated_at": "2026-05-30T17:25:09.705901+00:00"
+    }
+  ]
+}

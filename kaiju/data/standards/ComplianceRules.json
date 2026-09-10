@@ -1,0 +1,23 @@
+{
+  "schema": "kaiju.compliance_rules.v1",
+  "rules": [
+    {
+      "code": "ISO 2768",
+      "domain": "general_tolerances",
+      "severity": "advisory",
+      "description": "General dimensional tolerances for machined and printed parts."
+    },
+    {
+      "code": "ASTM F3122",
+      "domain": "additive_manufacturing",
+      "severity": "warning",
+      "description": "Additive manufacturing wall-thickness and inspection guidance."
+    },
+    {
+      "code": "FAA AC 25.571",
+      "domain": "fatigue_damage_tolerance",
+      "severity": "critical",
+      "description": "Damage-tolerance and fatigue review for flight-critical structures."
+    }
+  ]
+}

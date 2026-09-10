@@ -1,0 +1,16 @@
+{
+  "schema": "kaiju.fixture.spec.v1",
+  "type": "HeatExchangerSpec",
+  "label": "phase8_counterflow_heat_exchanger",
+  "material": "aluminum_6061",
+  "hot_inlet_temp_k": 373,
+  "cold_inlet_temp_k": 293,
+  "target_heat_duty_w": 2000,
+  "max_pressure_drop_pa": 10000,
+  "geometry": {
+    "style": "gyroid_tpms",
+    "length_mm": 120,
+    "outer_radius_mm": 36,
+    "channel_diameter_mm": 2.5
+  }
+}

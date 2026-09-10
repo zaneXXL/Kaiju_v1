@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import sys
 from typing import Any
@@ -15,7 +16,16 @@ if str(_GENERATED_DIR) not in sys.path:
 import kaiju_pb2
 import kaiju_pb2_grpc
 
-GRPC_MESSAGE_LIMIT_BYTES = 128 * 1024 * 1024
+
+def _positive_int_env(name: str, fallback: int) -> int:
+    try:
+        value = int(os.getenv(name, str(fallback)))
+    except (TypeError, ValueError):
+        return fallback
+    return value if value > 0 else fallback
+
+
+GRPC_MESSAGE_LIMIT_BYTES = _positive_int_env("KAIJU_GRPC_MESSAGE_LIMIT_BYTES", 512 * 1024 * 1024)
 
 
 class GeometryGrpcClient:

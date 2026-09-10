@@ -2,8 +2,10 @@ import sys
 from pathlib import Path
 import json
 
-sys.path.insert(0, r"c:\Users\DELL\Videos\Kaiju\kaiju\eros\tools")
-from kaiju_cad_tool import kaiju_geometry_send
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CASPIAN_ROOT = PROJECT_ROOT / "caspian"
+sys.path.insert(0, str(CASPIAN_ROOT))
+from tools.kaiju_cad_tool import kaiju_geometry_send
 
 command = {
     "type": "shape.sphere",

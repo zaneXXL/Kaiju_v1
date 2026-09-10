@@ -1,0 +1,602 @@
+.kaiju-toast-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 42px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.kaiju-toast {
+  width: min(360px, calc(100vw - 36px));
+  padding: 12px 14px;
+  border: 1px solid rgba(75, 139, 255, 0.44);
+  border-radius: 16px;
+  background: rgba(3, 13, 28, 0.92);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38), 0 0 24px rgba(35, 112, 255, 0.18);
+  color: #d7ebff;
+  backdrop-filter: blur(16px);
+  transform: translateY(0);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.kaiju-toast strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #70b6ff;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kaiju-toast span {
+  display: block;
+  color: #d9edff;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.kaiju-toast-error {
+  border-color: rgba(255, 83, 119, 0.48);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38), 0 0 24px rgba(255, 83, 119, 0.14);
+}
+
+.kaiju-toast-error strong {
+  color: #ff7894;
+}
+
+.kaiju-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Workspace stability pass: keep the viewport dominant, the tree calm, and
+   Caspian readable even when background systems are active. */
+body[data-route="workspace"] #model-tree-panel {
+  width: min(228px, 22vw);
+  padding-top: 4px;
+  pointer-events: auto;
+}
+
+body[data-route="workspace"] #model-tree-panel .panel-header {
+  padding: 4px 6px 2px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .panel-header h2 {
+  color: #9ecbff;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-shadow: none;
+}
+
+body[data-route="workspace"] #model-tree-panel .assembly-memory-bar {
+  display: none !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .model-tree {
+  gap: 5px;
+  padding: 4px 6px;
+  background: transparent !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-row {
+  min-height: 36px;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 5px 6px;
+  border-radius: 14px;
+  border-color: rgba(37, 99, 235, .24) !important;
+  background: rgba(2, 10, 24, .16) !important;
+  box-shadow: none !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-row:hover,
+body[data-route="workspace"] #model-tree-panel .tree-row[data-selected="true"] {
+  border-color: rgba(46, 121, 255, .5) !important;
+  background: rgba(10, 32, 68, .26) !important;
+  box-shadow: 0 0 18px rgba(37, 99, 235, .16) !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-meta {
+  min-width: 0;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-meta strong {
+  overflow: hidden;
+  color: #2f7df0 !important;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-meta span {
+  overflow: hidden;
+  color: #7aa7d7 !important;
+  font-size: 8.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 76px;
+  overflow: hidden;
+  opacity: .94;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-component-actions .mini-button:nth-child(n+3) {
+  display: none !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-actions .mini-button,
+body[data-route="workspace"] #model-tree-panel .tree-actions .tree-eye-toggle {
+  flex: 0 0 21px;
+  width: 21px;
+  min-width: 21px;
+  height: 21px;
+  min-height: 21px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+body[data-route="workspace"] #ai-panel.rtab-pane.active {
+  overflow: hidden;
+}
+
+body[data-route="workspace"] #ai-panel .ai-panel {
+  height: 100%;
+  min-height: 0;
+}
+
+body[data-route="workspace"] #ai-panel .feed {
+  flex: 1 1 auto;
+  min-height: 170px;
+  padding: 10px 12px;
+  gap: 8px;
+  overflow-y: auto;
+  background: transparent !important;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item {
+  padding: 9px 11px;
+  border-radius: 14px;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item[data-kind="system"] {
+  opacity: .68;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item[data-kind="assistant"] {
+  border-color: rgba(63, 131, 248, .5) !important;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(63, 131, 248, .24), transparent 36%),
+    linear-gradient(180deg, rgba(8, 30, 64, .86), rgba(2, 9, 22, .9)) !important;
+  box-shadow: 0 0 22px rgba(37, 99, 235, .15), inset 0 1px 0 rgba(124, 184, 255, .08) !important;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item[data-kind="assistant"] p {
+  color: #e3f1ff;
+  font-size: 12px;
+  line-height: 1.58;
+}
+
+body[data-route="workspace"] #ai-panel .ai-compose {
+  flex: 0 0 auto;
+  padding: 9px 12px 11px;
+  background: transparent !important;
+  border-top: 1px solid rgba(44, 104, 185, .22);
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell textarea {
+  height: 68px;
+  min-height: 68px;
+  max-height: 110px;
+  color: #dcecff;
+  background: rgba(0, 7, 18, .72);
+  border-color: rgba(59, 130, 246, .36);
+}
+
+body[data-route="workspace"] #ai-panel .empty-state--ai {
+  margin: 8px 0;
+  background: rgba(2, 10, 24, .44) !important;
+  border-color: rgba(59, 130, 246, .26) !important;
+  box-shadow: none !important;
+}
+
+/* Requested chat simplification: no viewport selector rectangle, no assist strip,
+   and the composer behaves like a normal message bar. */
+body[data-route="workspace"] .selection-box,
+body[data-route="workspace"] .ai-selector-cursor,
+body[data-route="workspace"] .ai-selector-command {
+  display: none !important;
+}
+
+body[data-route="workspace"] .ai-selector-active {
+  cursor: auto !important;
+}
+
+body[data-route="workspace"] #ai-panel .ai-mode-row,
+body[data-route="workspace"] #ai-panel .ai-compose-hint {
+  display: none !important;
+}
+
+body[data-route="workspace"] #ai-panel .ai-command-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  scrollbar-width: none;
+}
+
+body[data-route="workspace"] #ai-panel .ai-command-strip::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-route="workspace"] #ai-panel .ai-command-strip .ghost-button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding-inline: 13px;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] #ai-panel .suggestion-row,
+body[data-route="workspace"] #ai-panel .ai-memory-row {
+  display: none !important;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 7px 12px;
+  scrollbar-width: none;
+}
+
+body[data-route="workspace"] #ai-panel .suggestion-row::-webkit-scrollbar,
+body[data-route="workspace"] #ai-panel .ai-memory-row::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-route="workspace"] #ai-panel .suggestion-button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  max-width: 190px;
+  padding: 0 13px;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] #ai-panel .ai-compose {
+  padding: 8px 12px 10px;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell {
+  position: relative;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell textarea {
+  height: 58px;
+  min-height: 58px;
+  max-height: 92px;
+  padding: 10px 48px 10px 50px;
+  resize: none;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell .asset-upload-button {
+  left: 10px !important;
+  right: auto !important;
+  bottom: 14px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  padding: 0 !important;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell .asset-upload-button span {
+  display: none !important;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell .asset-clear-button {
+  right: 46px !important;
+  bottom: 15px !important;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell .send-icon-button {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  z-index: 3;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 999px;
+}
+
+body[data-route="workspace"] #ai-panel .message-upload-shell .send-icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Global UI hardening: every surface should contain generated text, long model
+   names, paths, API labels, JSON, tables, and toolbar buttons without leaking
+   outside its frame. */
+body[data-route] *,
+body[data-route] *::before,
+body[data-route] *::after {
+  box-sizing: border-box;
+}
+
+body[data-route] :where(
+  .topbar,
+  .module-nav,
+  .topbar-meta,
+  .workspace-grid,
+  .workspace-main,
+  .workspace-page-layer,
+  .workspace-page-pane,
+  .right-panel-container,
+  .right-content,
+  .rtab-pane,
+  .ai-panel,
+  .feed,
+  .feed-item,
+  .panel,
+  .panel-card,
+  .panel-card-list,
+  .analysis-card,
+  .toolbar-card,
+  .metric-card,
+  .hub-card,
+  .plugin-card,
+  .export-item,
+  .form-field,
+  .auth-card,
+  .auth-provider-card,
+  .tool-card,
+  .tool-detail-card,
+  .settings-card,
+  .kaiju-statusbar,
+  .sb-item
+) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-route] :where(
+  p,
+  span,
+  small,
+  strong,
+  em,
+  b,
+  label,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  li,
+  td,
+  th,
+  code,
+  pre,
+  button,
+  input,
+  textarea,
+  select
+) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+body[data-route] :where(pre, code, .feed-item pre, .panel-json, .json-view, .code-block) {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+body[data-route] :where(pre, .feed-item pre, table) {
+  max-width: 100%;
+  overflow: auto;
+}
+
+body[data-route] :where(table) {
+  display: block;
+  border-collapse: collapse;
+}
+
+body[data-route] :where(
+  .action-button,
+  .ghost-button,
+  .auth-ghost-button,
+  .auth-primary-button,
+  .auth-secondary-button,
+  .tonal-button,
+  .mod-btn,
+  .tb-btn,
+  .rtab,
+  .chip,
+  .status-chip,
+  .suggestion-button,
+  .mini-button,
+  .badge
+) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-route] :where(
+  .action-button,
+  .ghost-button,
+  .auth-ghost-button,
+  .auth-primary-button,
+  .auth-secondary-button,
+  .tonal-button,
+  .mod-btn,
+  .tb-btn,
+  .rtab,
+  .chip,
+  .status-chip,
+  .suggestion-button,
+  .mini-button,
+  .badge
+) > :where(span, strong, small) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] .topbar {
+  min-width: 0;
+  overflow: hidden;
+}
+
+body[data-route="workspace"] .module-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+body[data-route="workspace"] .module-nav::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-route="workspace"] .mod-btn {
+  flex: 0 0 auto;
+  max-width: 126px;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] .topbar-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+body[data-route="workspace"] .topbar-meta::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-route="workspace"] .kaiju-statusbar {
+  overflow: hidden;
+}
+
+body[data-route="workspace"] .kaiju-statusbar .sb-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] .kaiju-statusbar .sb-context {
+  flex: 1 1 auto;
+}
+
+body[data-route="workspace"] .kaiju-statusbar .sb-systems {
+  flex: 0 1 auto;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item-header span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-route="workspace"] #ai-panel .feed-item :where(p, pre) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+body[data-route="workspace"] .workspace-page-pane {
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+body[data-route="workspace"] .workspace-page-pane :where(.panel-card, .analysis-card, .toolbar-card, .hub-card, .plugin-card) {
+  overflow: hidden;
+}
+
+body[data-route="workspace"] .workspace-page-pane :where(.form-grid, .toolbar-grid, .analysis-grid, .properties-grid) {
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-row {
+  grid-template-columns: 22px minmax(0, 1fr) minmax(46px, auto);
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-handle {
+  min-width: 0;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-actions {
+  justify-content: flex-end;
+}
+
+body[data-route="workspace"] #model-tree-panel .tree-meta strong,
+body[data-route="workspace"] #model-tree-panel .tree-meta span {
+  display: block;
+  max-width: 100%;
+}
+
+body:not([data-route="workspace"]) :where(.route-shell, .auth-page, .settings-page, .dashboard-page, .gateway-page, main) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body:not([data-route="workspace"]) :where(.auth-provider-grid, .settings-grid, .dashboard-grid, .tool-grid) {
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+@media (max-width: 980px) {
+  body[data-route="workspace"] .topbar-meta {
+    max-width: 34vw;
+  }
+
+  body[data-route="workspace"] .mod-btn {
+    max-width: 112px;
+  }
+
+  body[data-route="workspace"] #model-tree-panel {
+    width: min(220px, 45vw);
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "phase": "reconstruction_phase_9",
+  "title": "KAIJU - LARGE COMPUTATIONAL ENGINEERING MODEL (LCEM)",
+  "subtitle": "Official Technical Reference & Vision Document",
+  "version": "Version 3.0 - 2026",
+  "generated_at": "2026-05-29T21:35:07+00:00",
+  "source_file_count": 2680,
+  "modules": {
+    "Program.cs": 1,
+    "ai_bridge": 49,
+    "caspian": 2077,
+    "cem_library": 18,
+    "core": 61,
+    "data": 6,
+    "dev_support": 3,
+    "docs": 8,
+    "gui": 133,
+    "kaiju_cli.py": 1,
+    "manufacturing": 2,
+    "plugins": 2,
+    "proto": 1,
+    "reference_libraries": 226,
+    "simulation": 14,
+    "tests": 78
+  },
+  "outputs": {
+    "inventory": "docs/master_reference/source_inventory.json",
+    "markdown": "docs/master_reference/kaiju_master_reference.md",
+    "html": "docs/master_reference/kaiju_master_reference.html",
+    "pdf": "docs/master_reference/kaiju_master_reference.pdf",
+    "manifest": "docs/master_reference/kaiju_master_reference_manifest.json"
+  },
+  "pdf_page_count": 493,
+  "complete": true
+}

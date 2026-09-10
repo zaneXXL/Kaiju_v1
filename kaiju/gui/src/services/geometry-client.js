@@ -53,5 +53,5 @@ export function defaultExportPath(shapeLabel, format) {
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_+|_+$/g, "") || "kaiju_shape";
   const extension = format === "openvdb" ? "vdb" : format;
-  return `exports/${safeStem}.${extension}`;
+  return `outputs/exports/${safeStem}.${extension}`;
 }

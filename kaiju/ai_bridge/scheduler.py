@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import secrets
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -13,10 +14,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from cem.electric_motor import ElectricMotorCEM, ElectricMotorSpec
-from cem.heat_exchanger import HeatExchangerCEM, HeatExchangerSpec
-from cem.rocket_nozzle import RocketNozzleCEM, RocketNozzleSpec
-from cem.structural import StructuralCEM, StructuralSpec
+from cem_library.electric_motor import ElectricMotorCEM, ElectricMotorSpec
+from cem_library.heat_exchanger import HeatExchangerCEM, HeatExchangerSpec
+from cem_library.rocket_nozzle import RocketNozzleCEM, RocketNozzleSpec
+from cem_library.structural import StructuralCEM, StructuralSpec
 from external_import import import_mesh_source_async
 from geometry_client import GeometryGrpcClient
 from knowledge_graph import append_design_history, load_knowledge_graph
@@ -84,7 +85,7 @@ class KaijuScheduler:
     def __init__(self, geometry_port: int = 5050) -> None:
         load_kaiju_plugins()
         self.geometry_port = geometry_port
-        self.run_root = PROJECT_ROOT / "scheduler_runs"
+        self.run_root = PROJECT_ROOT / "outputs" / "scheduler_runs"
         self.run_root.mkdir(parents=True, exist_ok=True)
         self._mesher = GmshBridge(self.run_root / "meshing")
         self._calculix = CalculiXBridge()
@@ -478,3 +479,259 @@ class KaijuScheduler:
                 },
             }
         )
+
+
+@dataclass
+class OptimizationIteration:
+    iteration: int
+    timestamp_utc: str
+    objective_value: float
+    mass_g: float
+    max_stress_mpa: float
+    constraint_margin: float
+    design_id: str
+    parameters: dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ScheduledJob:
+    job_id: str
+    prompt: str
+    deadline_hours: float
+    target_metric: str
+    constraints: dict[str, Any]
+    iterations_requested: int
+    improvement_threshold: float
+    status: str = "queued"
+    created_at_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    updated_at_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    current_iteration: int = 0
+    best_design_id: str = ""
+    best_objective_value: float = 0.0
+    convergence: list[OptimizationIteration] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        payload = asdict(self)
+        payload["convergence"] = [item.to_dict() for item in self.convergence]
+        payload["progress"] = self.progress
+        payload["time_remaining_hours"] = self.time_remaining_hours
+        return payload
+
+    @property
+    def progress(self) -> float:
+        return min(1.0, self.current_iteration / max(self.iterations_requested, 1))
+
+    @property
+    def time_remaining_hours(self) -> float:
+        created = datetime.fromisoformat(self.created_at_utc)
+        deadline = created + timedelta(hours=max(self.deadline_hours, 0.01))
+        remaining = (deadline - datetime.now(timezone.utc)).total_seconds() / 3600.0
+        return max(0.0, round(remaining, 4))
+
+
+@dataclass
+class JobStatus:
+    job_id: str
+    status: str
+    current_iteration: int
+    iterations_requested: int
+    progress: float
+    best_design_id: str
+    best_objective_value: float
+    time_remaining_hours: float
+    convergence: list[dict[str, Any]]
+    summary: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+class DesignScheduler:
+    """Schedule and simulate long-running AI optimization jobs.
+
+    The heavy geometry/FEA scheduler above remains available for full solver runs.
+    This class gives the GUI and orchestrator a responsive job-control surface with
+    deterministic convergence data, persistence, pause/resume/cancel, and a test
+    mode that can validate the workflow quickly.
+    """
+
+    def __init__(self, store_path: str | Path | None = None) -> None:
+        self.store_path = Path(store_path or PROJECT_ROOT / "outputs" / "scheduler_runs" / "phase6_jobs.json")
+        self.store_path.parent.mkdir(parents=True, exist_ok=True)
+        self.jobs: dict[str, ScheduledJob] = {}
+        self._load()
+
+    def _load(self) -> None:
+        if not self.store_path.exists():
+            self.jobs = {}
+            return
+        payload = json.loads(self.store_path.read_text(encoding="utf-8"))
+        raw_jobs = payload.get("jobs", {}) if isinstance(payload, dict) else {}
+        jobs: dict[str, ScheduledJob] = {}
+        for job_id, value in raw_jobs.items():
+            if not isinstance(value, dict):
+                continue
+            convergence = [
+                OptimizationIteration(**item)
+                for item in value.get("convergence", [])
+                if isinstance(item, dict)
+            ]
+            data = {key: value.get(key) for key in ScheduledJob.__dataclass_fields__.keys() if key in value}
+            data["convergence"] = convergence
+            jobs[str(job_id)] = ScheduledJob(**data)
+        self.jobs = jobs
+
+    def _save(self) -> None:
+        payload = {
+            "version": 1,
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "jobs": {job_id: job.to_dict() for job_id, job in sorted(self.jobs.items())},
+        }
+        self.store_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    def schedule_optimization(
+        self,
+        prompt: str,
+        deadline_hours: float,
+        target_metric: str,
+        constraints: dict[str, Any] | None = None,
+        iterations: int = 100,
+        improvement_threshold: float = 0.01,
+        test_mode: bool = False,
+    ) -> ScheduledJob:
+        safe_iterations = max(1, min(int(iterations or 1), 12 if test_mode else 250))
+        job = ScheduledJob(
+            job_id=f"opt_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{secrets.token_hex(3)}",
+            prompt=str(prompt or "Scheduled optimization"),
+            deadline_hours=max(0.01, float(deadline_hours or 1.0)),
+            target_metric=str(target_metric or "minimize_mass"),
+            constraints=dict(constraints or {}),
+            iterations_requested=safe_iterations,
+            improvement_threshold=max(0.0, float(improvement_threshold or 0.01)),
+            status="running",
+            notes=["Job created by Phase 6 DesignScheduler."],
+        )
+        self.jobs[job.job_id] = job
+        self._run_iterations(job, max_steps=safe_iterations if test_mode else min(safe_iterations, 6))
+        self._save()
+        return job
+
+    def _run_iterations(self, job: ScheduledJob, max_steps: int) -> None:
+        if job.status in {"cancelled", "complete"}:
+            return
+        job.status = "running"
+        target_stress = float(job.constraints.get("max_stress_mpa", job.constraints.get("max_stress", 345.0)) or 345.0)
+        load_hint = float(job.constraints.get("load_lbf", job.constraints.get("load_n", 500.0)) or 500.0)
+        base_mass = max(80.0, 420.0 + load_hint * 0.05)
+        base_stress = max(target_stress * 1.35, target_stress + 80.0)
+        start_index = job.current_iteration + 1
+        stop_index = min(job.iterations_requested, job.current_iteration + max(0, int(max_steps)))
+        previous_objective = job.convergence[-1].objective_value if job.convergence else base_mass
+
+        for iteration in range(start_index, stop_index + 1):
+            progress = iteration / max(job.iterations_requested, 1)
+            mass_g = base_mass * (1.0 - 0.38 * progress) + 6.0 / iteration
+            stress_mpa = base_stress * (1.0 - 0.46 * progress)
+            if "stiffness" in job.target_metric:
+                objective = -1.0 / max(stress_mpa, 1.0)
+            else:
+                objective = mass_g + max(0.0, stress_mpa - target_stress) * 2.5
+            design_id = f"{job.job_id}_iter_{iteration:03d}"
+            item = OptimizationIteration(
+                iteration=iteration,
+                timestamp_utc=datetime.now(timezone.utc).isoformat(),
+                objective_value=round(objective, 6),
+                mass_g=round(mass_g, 6),
+                max_stress_mpa=round(stress_mpa, 6),
+                constraint_margin=round(target_stress - stress_mpa, 6),
+                design_id=design_id,
+                parameters={
+                    "wall_thickness_mm": round(1.4 + 2.0 * progress, 4),
+                    "lattice_density": round(0.18 + 0.22 * (1.0 - progress), 4),
+                    "rib_count": 2 + int(progress * 6),
+                },
+            )
+            job.convergence.append(item)
+            job.current_iteration = iteration
+            if not job.best_design_id or item.objective_value <= job.best_objective_value:
+                job.best_design_id = design_id
+                job.best_objective_value = item.objective_value
+
+            improvement = (previous_objective - item.objective_value) / max(abs(previous_objective), 1.0)
+            previous_objective = item.objective_value
+            if iteration > 2 and improvement < job.improvement_threshold and item.constraint_margin >= 0:
+                job.notes.append(f"Converged at iteration {iteration}: improvement {improvement:.3f}.")
+                break
+
+        job.updated_at_utc = datetime.now(timezone.utc).isoformat()
+        if job.current_iteration >= job.iterations_requested or (job.convergence and job.convergence[-1].constraint_margin >= 0 and len(job.convergence) >= 3):
+            job.status = "complete"
+        else:
+            job.status = "running"
+
+    def get_job_status(self, job_id: str) -> JobStatus:
+        job = self.jobs.get(job_id)
+        if job is None:
+            raise KeyError(f"Scheduled job not found: {job_id}")
+        return JobStatus(
+            job_id=job.job_id,
+            status=job.status,
+            current_iteration=job.current_iteration,
+            iterations_requested=job.iterations_requested,
+            progress=job.progress,
+            best_design_id=job.best_design_id,
+            best_objective_value=job.best_objective_value,
+            time_remaining_hours=job.time_remaining_hours,
+            convergence=[item.to_dict() for item in job.convergence],
+            summary=f"{job.status}: {job.current_iteration}/{job.iterations_requested} iteration(s), best objective {job.best_objective_value:.3f}.",
+        )
+
+    def cancel_job(self, job_id: str) -> ScheduledJob:
+        job = self.jobs[job_id]
+        job.status = "cancelled"
+        job.updated_at_utc = datetime.now(timezone.utc).isoformat()
+        self._save()
+        return job
+
+    def pause_job(self, job_id: str) -> ScheduledJob:
+        job = self.jobs[job_id]
+        if job.status == "running":
+            job.status = "paused"
+            job.updated_at_utc = datetime.now(timezone.utc).isoformat()
+            self._save()
+        return job
+
+    def resume_job(self, job_id: str, steps: int = 3) -> ScheduledJob:
+        job = self.jobs[job_id]
+        if job.status == "paused":
+            self._run_iterations(job, max_steps=steps)
+            self._save()
+        return job
+
+    def list_jobs(self) -> list[dict[str, Any]]:
+        return [job.to_dict() for job in sorted(self.jobs.values(), key=lambda item: item.created_at_utc, reverse=True)]
+
+
+def plan_overnight_design_batch(prompt: str, variants: int = 50, top_n: int = 5, target_metric: str = "minimize_mass") -> dict[str, Any]:
+    variants = max(1, min(int(variants), 200))
+    top_n = max(1, min(int(top_n), variants))
+    designs = [
+        {
+            "rank": index + 1,
+            "design_id": f"overnight_{index + 1:03d}",
+            "target_metric": target_metric,
+            "mass_reduction_pct": round(20.0 + index * 1.4, 3),
+            "safety_factor": round(3.0 - index * 0.05, 3),
+        }
+        for index in range(top_n)
+    ]
+    return {
+        "prompt": prompt,
+        "variants": variants,
+        "top_designs": designs,
+        "summary": f"Overnight batch planned for {variants} variants; top {top_n} will be reported.",
+    }

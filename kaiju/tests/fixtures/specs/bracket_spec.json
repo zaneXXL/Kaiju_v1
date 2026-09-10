@@ -1,0 +1,16 @@
+{
+  "schema": "kaiju.fixture.spec.v1",
+  "type": "StructuralSpec",
+  "label": "phase8_loaded_bracket",
+  "material": "aluminum_6061",
+  "load_n": 500,
+  "safety_factor": 2,
+  "max_displacement_mm": 1,
+  "target_volume_fraction": 0.42,
+  "geometry": {
+    "length_mm": 120,
+    "width_mm": 80,
+    "height_mm": 45,
+    "mount_hole_count": 4
+  }
+}

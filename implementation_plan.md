@@ -1,7 +1,7 @@
 # KAIJU — Master Implementation Plan
 ## AI-Native Large Computational Engineering Model
 
-> **Vision**: Kaiju is a Large Computational Engineering Model (LCEM) — more powerful than LEAP 71's Noyron. It encodes expert engineering logic, physics, manufacturing constraints, and AI-driven autonomous design into one platform. Pure implicit/voxel geometry via PicoGK + ShapeKernel. AI backbone via Eros. Full simulation via CalculiX + SU2. No B-Rep. No FreeCAD. No Eden.
+> **Vision**: Kaiju is a Large Computational Engineering Model (LCEM) — more powerful than LEAP 71's Noyron. It encodes expert engineering logic, physics, manufacturing constraints, and AI-driven autonomous design into one platform. Pure implicit/voxel geometry via PicoGK + ShapeKernel. AI backbone via Caspian. Full simulation via CalculiX + SU2. No B-Rep. No FreeCAD. No Eden.
 
 ---
 
@@ -16,7 +16,7 @@
 └────────────────────────┬──────────────────────────────────────┘
                          │ WebSocket :5051 + REST :5050
 ┌────────────────────────▼──────────────────────────────────────┐
-│                   EROS AI AGENT (Python)                       │
+│                   CASPIAN AI AGENT (Python)                       │
 │  Multi-LLM · Browser Harness · Skills · Memory · Vision       │
 ├───────────────────────────────────────────────────────────────┤
 │                KAIJU CEM ENGINE (Python)                       │
@@ -49,8 +49,8 @@
 | PicoGK Voxel Engine | ✅ Source | 34 C# files (Voxels, Mesh, Lattice, ScalarField, VectorField, Viewer, Slice, OpenVDB) |
 | ShapeKernel (GeoShape) | ✅ Source | BaseShapes, Lattice Functions, Modulations, Splines, Frames, Visualizations |
 | DIIR Compiler | ✅ 116KB | 40+ object classes, engineering rule engine, geometry type detection |
-| AI Orchestrator | ✅ Refactored | WebSocket server, wired to Eros LLM backend |
-| Eros Agent | ✅ Integrated | 60+ tools, browser harness, multi-LLM, kaiju_cad_tool bridge |
+| AI Orchestrator | ✅ Refactored | WebSocket server, wired to Caspian LLM backend |
+| Caspian Agent | ✅ Integrated | 60+ tools, browser harness, multi-LLM, kaiju_cad_tool bridge |
 | Knowledge Graph | ✅ Complete | Component relationships for mechanical assemblies |
 | Prompt System | ✅ 4 files | Hybrid CAD, procedural design, engineering shapes, system extension |
 
@@ -75,7 +75,7 @@
 - **[MODIFY]** `kaiju/Kaiju.csproj` — Add `Grpc.AspNetCore` package
 
 ### 1.4 Python gRPC Client
-- **[MODIFY]** `kaiju/eros/tools/kaiju_cad_tool.py` — Replace WebSocket with gRPC stub
+- **[MODIFY]** `kaiju/caspian/tools/kaiju_cad_tool.py` — Replace WebSocket with gRPC stub
 - **[MODIFY]** `kaiju/ai_bridge/ai_orchestrator.py` — Wire `run_command_sequence()` to gRPC
 
 ### 🔒 CROSSCHECK GATE 1
@@ -250,14 +250,14 @@ kaiju/vendor/
 **Goal**: Scan-to-3D, scheduling, external import, plugin system, context graph.
 
 ### 5.1 Scan to 3D
-- **[NEW]** `kaiju/eros/tools/scan_to_3d_tool.py`
+- **[NEW]** `kaiju/caspian/tools/scan_to_3d_tool.py`
   - Input: point cloud (PLY/XYZ) or depth images
   - Poisson surface reconstruction → mesh → PicoGK voxels
   - AI cleans and repairs scan artifacts
   - Integrates with phone LiDAR (via file import) or photogrammetry
 
 ### 5.2 External CAD Import
-- **[MODIFY]** `kaiju/eros/tools/kaiju_cad_tool.py`
+- **[MODIFY]** `kaiju/caspian/tools/kaiju_cad_tool.py`
   - Import: STL, OBJ, 3MF, STEP (via OpenCASCADE headless converter → STL → voxels)
   - Import from web: browser harness searches GrabCAD/Thingiverse, downloads, converts
   - Auto-scale to engineering standards
@@ -280,7 +280,7 @@ kaiju/vendor/
 ### 5.5 Plugin / Add-in System
 - **[NEW]** `kaiju/plugins/` directory
   - Plugin manifest format (YAML)
-  - Eros tool registry auto-discovers plugins
+  - Caspian tool registry auto-discovers plugins
   - Community add-ins: new DIIR classes, new CEM modules, new TPMS types
   - Python plugin API: register new compilers, rules, simulation bridges
 
@@ -400,13 +400,13 @@ Already have LineModulation(1D) and SurfaceModulation(2D). Extend:
 
 ### 8.1 Natural Language → Geometry
 "Build a lightweight pressure vessel with gyroid infill that withstands 200 PSI"
-→ Eros → DIIR → Rules → gRPC → PicoGK → Simulate → Improve → Done
+→ Caspian → DIIR → Rules → gRPC → PicoGK → Simulate → Improve → Done
 
 ### 8.2 Multi-Modal Input
 - Text description → geometry
-- Sketch/image → geometry (Eros vision tools)
+- Sketch/image → geometry (Caspian vision tools)
 - Reference photo → "make something like this" (browser harness + vision)
-- Voice → geometry (Eros TTS/STT)
+- Voice → geometry (Caspian TTS/STT)
 
 ### 8.3 Self-Improving Design Platform
 Every design Kaiju produces feeds back into the knowledge graph. The more it builds, the smarter it gets. This is the "virtuous cycle" from LEAP 71's philosophy — but AI-accelerated.
@@ -465,7 +465,7 @@ Advanced solvers (Phase 2 stack, added later):
 | Geometry engine | PicoGK (same) | PicoGK (same) |
 | Shape library | ShapeKernel (same) | ShapeKernel (same) |
 | Design logic | Hardcoded C# CEMs | AI-driven + rule engine + DIIR compiler |
-| Natural language | ❌ None | ✅ Eros multi-LLM agent |
+| Natural language | ❌ None | ✅ Caspian multi-LLM agent |
 | Autonomous improvement | Manual iteration | ✅ Automated sim→improve loop |
 | Web research | ❌ None | ✅ Browser harness, GrabCAD search |
 | Scan to 3D | ❌ None | ✅ Point cloud → voxels |

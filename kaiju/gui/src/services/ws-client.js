@@ -68,6 +68,25 @@ export class WsClient extends EventTarget {
     }
   }
 
+  reconnect() {
+    this.manualClose = false;
+    window.clearTimeout(this.reconnectTimer);
+    if (this.socket) {
+      try {
+        this.socket.close();
+      } catch {
+        this.socket = null;
+        this._scheduleReconnect();
+      }
+      return;
+    }
+    this._scheduleReconnect();
+  }
+
+  isOpen() {
+    return this.socket?.readyState === WebSocket.OPEN;
+  }
+
   send(payload) {
     const serialized = typeof payload === "string" ? payload : JSON.stringify(payload);
     if (this.socket?.readyState === WebSocket.OPEN) {

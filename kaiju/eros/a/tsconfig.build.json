@@ -1,9 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@eros/ink": ["src/types/eros-ink.d.ts"]
-    }
-  }
-}

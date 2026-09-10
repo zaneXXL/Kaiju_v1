@@ -21,3 +21,10 @@
 
 # Local git metadata from nested workspaces
 **/.git/
+
+# Simulation outputs and runtime logs
+kaiju/outputs/
+kaiju/logs/
+*.frd
+*.su2
+*.msh

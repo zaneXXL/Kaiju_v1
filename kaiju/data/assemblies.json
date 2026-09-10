@@ -1,0 +1,940 @@
+{
+  "active_assembly_id": "assembly_001",
+  "assemblies": {
+    "assembly_001": {
+      "id": "assembly_001",
+      "name": "Kaiju Assembly",
+      "root_id": "shape_012",
+      "components": {
+        "shape_012": {
+          "id": "shape_012",
+          "name": "Node Cylinder",
+          "geometry_id": "shape_012",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 153140,
+            "volume_cubic_mm": 145161.625,
+            "command_type": "shape.cylinder"
+          },
+          "visible": true,
+          "locked": true,
+          "bbox": {
+            "min": {
+              "x": -24.0,
+              "y": -24.0,
+              "z": -40.0
+            },
+            "max": {
+              "x": 24.0,
+              "y": 24.0,
+              "z": 40.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 7.01
+        },
+        "shape_013": {
+          "id": "shape_013",
+          "name": "Node Gyroid",
+          "geometry_id": "shape_013",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 919532,
+            "volume_cubic_mm": 65396.875,
+            "command_type": "ai.lattice.gyroid"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -24.0,
+              "y": -24.0,
+              "z": -40.0
+            },
+            "max": {
+              "x": 24.0,
+              "y": 24.0,
+              "z": 40.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 42.093
+        },
+        "shape_014": {
+          "id": "shape_014",
+          "name": "Node Shell",
+          "geometry_id": "shape_014",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 919532,
+            "volume_cubic_mm": 65396.875,
+            "command_type": "mesh.shell"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -24.0,
+              "y": -24.0,
+              "z": -40.0
+            },
+            "max": {
+              "x": 24.0,
+              "y": 24.0,
+              "z": 40.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 42.093
+        },
+        "shape_015": {
+          "id": "shape_015",
+          "name": "Node Cylinder",
+          "geometry_id": "shape_015",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 153140,
+            "volume_cubic_mm": 145161.625,
+            "command_type": "shape.cylinder"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -24.0,
+              "y": -24.0,
+              "z": -40.0
+            },
+            "max": {
+              "x": 24.0,
+              "y": 24.0,
+              "z": 40.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 7.01
+        },
+        "shape_016": {
+          "id": "shape_016",
+          "name": "Viewport Box",
+          "geometry_id": "shape_016",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 215900,
+            "volume_cubic_mm": 287495.875,
+            "command_type": "shape.box"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -45.0,
+              "y": -32.5,
+              "z": -24.0
+            },
+            "max": {
+              "x": 45.0,
+              "y": 32.5,
+              "z": 24.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 9.883
+        },
+        "shape_017": {
+          "id": "shape_017",
+          "name": "Node Gyroid",
+          "geometry_id": "shape_017",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 919532,
+            "volume_cubic_mm": 65396.875,
+            "command_type": "ai.lattice.gyroid"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -24.0,
+              "y": -24.0,
+              "z": -40.0
+            },
+            "max": {
+              "x": 24.0,
+              "y": 24.0,
+              "z": 40.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 42.093
+        },
+        "shape_018": {
+          "id": "shape_018",
+          "name": "Node Shell",
+          "geometry_id": "shape_018",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 919532,
+            "volume_cubic_mm": 65396.875,
+            "command_type": "mesh.shell"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -24.0,
+              "y": -24.0,
+              "z": -40.0
+            },
+            "max": {
+              "x": 24.0,
+              "y": 24.0,
+              "z": 40.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 42.093
+        },
+        "shape_001": {
+          "id": "shape_001",
+          "name": "Viewport Box",
+          "geometry_id": "shape_001",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 215900,
+            "volume_cubic_mm": 287495.875,
+            "command_type": "shape.box"
+          },
+          "visible": false,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -45.0,
+              "y": -32.5,
+              "z": -24.0
+            },
+            "max": {
+              "x": 45.0,
+              "y": 32.5,
+              "z": 24.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 9.883
+        },
+        "shape_002": {
+          "id": "shape_002",
+          "name": "AI Prompt Shape",
+          "geometry_id": "shape_002",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 60156,
+            "volume_cubic_mm": 33470.125,
+            "command_type": "shape.sphere"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -20.0,
+              "y": -20.0,
+              "z": -20.0
+            },
+            "max": {
+              "x": 20.0,
+              "y": 20.0,
+              "z": 20.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 2.754
+        },
+        "shape_004": {
+          "id": "shape_004",
+          "name": "Node Box",
+          "geometry_id": "shape_004",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 215900,
+            "volume_cubic_mm": 287495.875,
+            "command_type": "shape.box"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -45.0,
+              "y": -32.5,
+              "z": -24.0
+            },
+            "max": {
+              "x": 45.0,
+              "y": 32.5,
+              "z": 24.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 9.883
+        },
+        "shape_005": {
+          "id": "shape_005",
+          "name": "Node Shell",
+          "geometry_id": "shape_005",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 197108,
+            "volume_cubic_mm": 74001.0,
+            "command_type": "mesh.shell"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -45.0,
+              "y": -32.5,
+              "z": -24.0
+            },
+            "max": {
+              "x": 45.0,
+              "y": 32.5,
+              "z": 24.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 9.023
+        },
+        "shape_006": {
+          "id": "shape_006",
+          "name": "Field Driven Lattice",
+          "geometry_id": "shape_006",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 201506,
+            "volume_cubic_mm": 61745.25,
+            "command_type": "ai.lattice.voronoi"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -45.0,
+              "y": -32.5,
+              "z": -24.0
+            },
+            "max": {
+              "x": 45.0,
+              "y": 32.5,
+              "z": 24.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 9.224
+        },
+        "shape_007": {
+          "id": "shape_007",
+          "name": "reference_propulsion_stack outer casing",
+          "geometry_id": "shape_007",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 2,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 125431,
+            "volume_cubic_mm": 15618896.0,
+            "command_type": "shape.cylinder"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -74.0,
+              "y": -74.0,
+              "z": 0.0
+            },
+            "max": {
+              "x": 74.0,
+              "y": 74.0,
+              "z": 908.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 2.871
+        },
+        "shape_008": {
+          "id": "shape_008",
+          "name": "reference_propulsion_stack pressure shell",
+          "geometry_id": "shape_008",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 2,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 117781,
+            "volume_cubic_mm": 898927.5,
+            "command_type": "mesh.shell"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -74.0,
+              "y": -74.0,
+              "z": 0.0
+            },
+            "max": {
+              "x": 74.0,
+              "y": 74.0,
+              "z": 908.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 2.696
+        },
+        "shape_009": {
+          "id": "shape_009",
+          "name": "reference_propulsion_stack compressor blade lattice",
+          "geometry_id": "shape_009",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 234200,
+            "volume_cubic_mm": 19773.375,
+            "command_type": "ai.sweep.helix"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -43.0,
+              "y": -43.0,
+              "z": -217.0
+            },
+            "max": {
+              "x": 43.0,
+              "y": 43.0,
+              "z": 217.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 10.721
+        },
+        "shape_010": {
+          "id": "shape_010",
+          "name": "reference_propulsion_stack integrated propulsion CEM",
+          "geometry_id": "shape_010",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 2,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 118473,
+            "volume_cubic_mm": 918609.375,
+            "command_type": "bool.union"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -74.0,
+              "y": -74.0,
+              "z": -217.0
+            },
+            "max": {
+              "x": 74.0,
+              "y": 74.0,
+              "z": 908.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 2.712
+        },
+        "shape_011": {
+          "id": "shape_011",
+          "name": "AI Prompt Shape",
+          "geometry_id": "shape_011",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent_id": null,
+          "children": [],
+          "loaded": true,
+          "lod_level": 3,
+          "metadata": {
+            "material": "aluminum_6061",
+            "process": "cnc_milling",
+            "triangle_count": 60156,
+            "volume_cubic_mm": 33470.125,
+            "command_type": "shape.sphere"
+          },
+          "visible": true,
+          "locked": false,
+          "bbox": {
+            "min": {
+              "x": -20.0,
+              "y": -20.0,
+              "z": -20.0
+            },
+            "max": {
+              "x": 20.0,
+              "y": 20.0,
+              "z": 20.0
+            }
+          },
+          "child_count": 0,
+          "estimated_memory_mb": 2.754
+        }
+      },
+      "component_order": [
+        "shape_012"
+      ],
+      "constraints": [
+        {
+          "id": "mate_001",
+          "constraint_type": "lock",
+          "component_a": "shape_012",
+          "component_b": "",
+          "target_a": "",
+          "target_b": "",
+          "value": 0.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "metadata": {}
+        },
+        {
+          "id": "mate_002",
+          "constraint_type": "lock",
+          "component_a": "shape_012",
+          "component_b": "",
+          "target_a": "",
+          "target_b": "",
+          "value": 0.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "metadata": {}
+        },
+        {
+          "id": "mate_003",
+          "constraint_type": "lock",
+          "component_a": "shape_012",
+          "component_b": "",
+          "target_a": "",
+          "target_b": "",
+          "value": 0.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "metadata": {}
+        },
+        {
+          "id": "mate_004",
+          "constraint_type": "lock",
+          "component_a": "shape_012",
+          "component_b": "",
+          "target_a": "",
+          "target_b": "",
+          "value": 0.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "metadata": {}
+        }
+      ],
+      "loaded_memory_mb": 254.796,
+      "bounding_box": {
+        "min": {
+          "x": -74.0,
+          "y": -74.0,
+          "z": -217.0
+        },
+        "max": {
+          "x": 74.0,
+          "y": 74.0,
+          "z": 908.0
+        }
+      }
+    }
+  }
+}

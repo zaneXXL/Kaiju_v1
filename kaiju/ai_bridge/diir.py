@@ -68,6 +68,12 @@ _SERVER_COMMAND_TYPES = {
     "shape.sphere",
     "shape.box",
     "shape.cylinder",
+    "ai.sweep.helix",
+    "shape.helical_sweep",
+    "cad.feature.helix",
+    "eng.helix_solid",
+    "import.mesh",
+    "convert.mesh_to_voxel",
     "bool.union",
     "bool.subtract",
     "bool.intersect",
@@ -76,8 +82,29 @@ _SERVER_COMMAND_TYPES = {
     "mesh.fillet",
     "mesh.smooth",
     "ai.lattice.gyroid",
+    "ai.lattice.schwartz",
+    "ai.lattice.schwarz_p",
+    "ai.lattice.diamond",
+    "geo.tpms",
+    "ai.lattice.voronoi",
+    "geo.voronoi_sphere",
+    "geo.voronoi_box",
+    "geo.voronoi_fill",
+    "lattice.volume",
+    "lattice.conformal",
+    "lattice.cell_array",
+    "lattice.advanced",
+    "lattice.conformal_array",
+    "bool.smooth_union",
+    "bool.smooth_subtract",
+    "bool.smooth_intersect",
+    "mesh.variable_fillet",
+    "mesh.modulate",
+    "mesh.modulate_volume",
+    "field.modulate",
     "field.driven.shell",
     "field.driven.lattice",
+    "session.select",
     "measure.all",
     "export.stl",
     "export.vdb",
@@ -2147,16 +2174,43 @@ def _compile_component_graph(di: DesignIntent) -> list[dict]:
         return []
 
     all_cmds:   list[dict] = []
-    comp_first_step: dict[str, int] = {}   # component_id -> index of its first cmd (1-based)
+    comp_first_step: dict[str, int] = {}   # component_id -> index of its current result cmd (1-based)
     step_counter: int = 0
+
+    def _component_key(value: Any) -> str:
+        return str(value or "").strip().lower().replace(" ", "_").replace("-", "_")
+
+    def _resolve_component_step(value: Any) -> int | None:
+        key = _component_key(value)
+        if not key:
+            return None
+        if key in comp_first_step:
+            return comp_first_step[key]
+
+        candidates = [key]
+        for suffix in ("_structure", "_body", "_hull", "_model", "_assembly", "_shell"):
+            if key.endswith(suffix):
+                candidates.append(key[:-len(suffix)])
+        for prefix in ("structure_", "body_", "hull_", "model_"):
+            if key.startswith(prefix):
+                candidates.append(key[len(prefix):])
+
+        for candidate in candidates:
+            if candidate in comp_first_step:
+                return comp_first_step[candidate]
+        return None
 
     # ── Compile each component ───────────────────────────────────────────────
     for comp in components:
         if not isinstance(comp, dict):
             continue
-        cid   = comp.get("id", f"comp_{len(comp_first_step)}")
+        cid   = _component_key(comp.get("id", f"comp_{len(comp_first_step)}"))
         ctype = comp.get("type", "").strip().lower().replace(" ","_").replace("-","_")
-        cparams = comp.get("params", {})
+        cparams = dict(comp.get("params", {}) or {})
+        if ctype in ("lattice_gyroid", "gyroid_lattice") and not cparams.get("infill"):
+            cparams["infill"] = "gyroid"
+        if ctype in ("lattice_voronoi", "voronoi_lattice") and not cparams.get("infill"):
+            cparams["infill"] = "voronoi"
         if not ctype:
             di.warn(f"component '{cid}': missing type — skipped")
             continue
@@ -2188,8 +2242,10 @@ def _compile_component_graph(di: DesignIntent) -> list[dict]:
             )
             continue
 
-        # Record the first step index for this component (1-based global step)
-        comp_first_step[cid] = step_counter + 1
+        # Record the current result step for this component (1-based global step).
+        # Multi-command proxy compilers, shells, and booleans should bind to the
+        # final usable shape, not the first temporary construction step.
+        comp_first_step[cid] = step_counter + len(sub_cmds)
         all_cmds.extend(sub_cmds)
         step_counter += len(sub_cmds)
 
@@ -2201,13 +2257,15 @@ def _compile_component_graph(di: DesignIntent) -> list[dict]:
     for rel in (relations or []):
         if not isinstance(rel, dict):
             continue
-        rtype = rel.get("type", "").lower()
+        rtype = str(rel.get("type", "") or "").lower().replace("-", "_").replace(" ", "_")
+        if rtype.startswith("boolean_"):
+            rtype = rtype.removeprefix("boolean_")
 
         if rtype in ("union", "subtract", "intersect"):
             a_id = rel.get("a") or rel.get("base")
             b_id = rel.get("b") or rel.get("tool") or rel.get("filler")
-            a_step = comp_first_step.get(a_id)
-            b_step = comp_first_step.get(b_id)
+            a_step = _resolve_component_step(a_id)
+            b_step = _resolve_component_step(b_id)
             if a_step is None or b_step is None:
                 di.warn(f"relation {rtype}: unknown component id '{a_id}' or '{b_id}' — skipped")
                 continue
@@ -2220,7 +2278,7 @@ def _compile_component_graph(di: DesignIntent) -> list[dict]:
             })
             # Track the result step as the combined shape's new first step
             step_counter += 1
-            comp_first_step[a_id] = step_counter
+            comp_first_step[_component_key(a_id)] = step_counter
 
         elif rtype == "lattice_fill":
             # Full hollow + lattice 5-step pipeline:
@@ -2228,8 +2286,8 @@ def _compile_component_graph(di: DesignIntent) -> list[dict]:
             container = rel.get("container")
             filler    = rel.get("filler")
             wall      = float(rel.get("wall_thickness_mm", 3.0))
-            c_step = comp_first_step.get(container)
-            f_step = comp_first_step.get(filler)
+            c_step = _resolve_component_step(container)
+            f_step = _resolve_component_step(filler)
             if c_step is None or f_step is None:
                 di.warn(f"lattice_fill: unknown ids '{container}' / '{filler}' — skipped")
                 continue
@@ -2314,52 +2372,84 @@ def _compile_gear_pair(di: DesignIntent) -> list[dict]:
 
 def _compile_external_cad_import(di: DesignIntent) -> list[dict]:
     """
-    External CAD model import and reconstruction pipeline.
-    This fulfills the requirement to convert static meshes/STEP files into editable parametric/hybrid parts,
-    and intelligently adapts scale and compatibility.
+    External CAD import proxy for the current runtime.
+
+    The full import/reconstruct/auto-fit chain is a future execution surface.
+    Until a real local CAD asset is present, emit a lightweight airplane-like
+    executable proxy so downstream lattice and boolean operations can run.
     """
-    model_id = di.gets("model_id", di.gets("id", ""))
-    target_width_mm = di.getf("target_width_mm", 0.0)
-    target_length_mm = di.getf("target_length_mm", 0.0)
-    auto_scale = di.getb("auto_scale_to_standards", True)
-    
-    cmds = [
-        # 1. Import
-        {"type": "ai.import.external", "params": {
-            "model_id": model_id,
-            "target_width_mm": target_width_mm,
-            "target_length_mm": target_length_mm,
-            "auto_scale": auto_scale
-        }},
-        # 2. Geometry Analysis
-        {"type": "ai.reconstruct.analyze", "params": {
-            "detect_primitives": True,
-            "detect_symmetry": True,
-            "extract_topology": True
-        }},
-        # 3. Feature Recognition
-        {"type": "ai.reconstruct.feature_recognition", "params": {
-            "recognize_extrudes": True,
-            "recognize_revolves": True,
-            "recognize_holes": True,
-            "recognize_fillets": True,
-            "recognize_patterns": True
-        }},
-        # 4. Parametric Reconstruction and Hybrid Conversion
-        {"type": "ai.reconstruct.parametric_rebuild", "params": {
-            "make_editable_sketches": True,
-            "build_feature_tree": True,
-            "preserve_organic_regions": True
-        }},
-        # 5. Part Compatibility System
-        {"type": "ai.assembly.auto_fit", "params": {
-            "detect_mating_features": True,
-            "apply_standard_tolerances": True,
-            "clearance_mm": 0.2,
-            "avoid_interference": True
-        }}
+    model_id = di.gets("model_id", di.gets("id", "external_model"))
+    target_width_mm = di.getf("target_width_mm", di.getf("wingspan_mm", 0.0))
+    target_length_mm = di.getf("target_length_mm", di.getf("length_mm", 0.0))
+
+    span = target_width_mm if target_width_mm > 0 else 120.0
+    length = target_length_mm if target_length_mm > 0 else 140.0
+    radius = max(5.0, min(span, length) * 0.07)
+    wing_chord = max(16.0, length * 0.24)
+    wing_thickness = max(2.0, radius * 0.36)
+    tail_span = max(24.0, span * 0.35)
+    tail_chord = max(10.0, wing_chord * 0.45)
+    tail_z = -length * 0.38
+    wall = max(1.5, di.getf("wall_thickness_mm", 2.0))
+    label = di.label or "External CAD proxy"
+
+    return [
+        {
+            "type": "shape.cylinder",
+            "params": {
+                "label": f"{label} fuselage proxy",
+                "radius_mm": round(radius, 3),
+                "length_mm": round(length, 3),
+                "center": {"x": 0, "y": 0, "z": 0},
+                "source_model_id": model_id,
+            },
+        },
+        {
+            "type": "mesh.shell",
+            "params": {
+                "source_id": "$1",
+                "thickness_mm": round(wall, 3),
+                "label": f"{label} shell",
+            },
+        },
+        {
+            "type": "shape.box",
+            "params": {
+                "label": f"{label} main wing proxy",
+                "length_mm": round(wing_chord, 3),
+                "width_mm": round(span, 3),
+                "depth_mm": round(wing_thickness, 3),
+                "center": {"x": 0, "y": 0, "z": 0},
+            },
+        },
+        {
+            "type": "shape.box",
+            "params": {
+                "label": f"{label} tailplane proxy",
+                "length_mm": round(tail_chord, 3),
+                "width_mm": round(tail_span, 3),
+                "depth_mm": round(max(1.5, wing_thickness * 0.7), 3),
+                "center": {"x": 0, "y": 0, "z": round(tail_z, 3)},
+            },
+        },
+        {
+            "type": "bool.union",
+            "params": {
+                "shape_a_id": "$2",
+                "shape_b_id": "$3",
+                "label": f"{label} winged shell",
+            },
+        },
+        {
+            "type": "bool.union",
+            "params": {
+                "shape_a_id": "$5",
+                "shape_b_id": "$4",
+                "label": f"{label} executable proxy",
+                "source_model_id": model_id,
+            },
+        },
     ]
-    return cmds
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -2377,6 +2467,10 @@ _COMPILERS: dict[str, Callable[[DesignIntent], list[dict]]] = {
     # Standalone lattice
     "lattice_sphere":               _compile_lattice_sphere,
     "lattice_ball":                 _compile_lattice_sphere,
+    "lattice_gyroid":               _compile_lattice_sphere,
+    "gyroid_lattice":               _compile_lattice_sphere,
+    "lattice_voronoi":              _compile_lattice_sphere,
+    "voronoi_lattice":              _compile_lattice_sphere,
     "lattice_box":                  _compile_lattice_box,
     "lattice_cube":                 _compile_lattice_box,
     # Mechanical

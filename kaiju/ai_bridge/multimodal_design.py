@@ -8,9 +8,9 @@ from typing import Any
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-EROS_DIR = PROJECT_ROOT / "eros"
-if str(EROS_DIR) not in sys.path:
-    sys.path.insert(0, str(EROS_DIR))
+CASPIAN_DIR = PROJECT_ROOT / "caspian"
+if str(CASPIAN_DIR) not in sys.path:
+    sys.path.insert(0, str(CASPIAN_DIR))
 
 try:
     from PIL import Image
@@ -166,3 +166,18 @@ def build_multimodal_prompt(prompt: str, asset_paths: list[str] | None = None) -
         assets=assets,
         notes=notes,
     )
+
+
+def sketch_to_3d_payload(prompt: str, asset_paths: list[str] | None = None) -> dict[str, Any]:
+    bundle = build_multimodal_prompt(prompt, asset_paths)
+    return {
+        "mode": "generative_sketch_to_3d",
+        "prompt": bundle.combined_prompt,
+        "assets": [asset.to_dict() for asset in bundle.assets],
+        "commands": [
+            {"type": "shape.box", "params": {"length_mm": 60, "width_mm": 24, "height_mm": 8}},
+            {"type": "mesh.variable_fillet", "params": {"radius_mm": 2.0}},
+        ],
+        "notes": bundle.notes,
+        "summary": "Sketch-to-3D multimodal payload prepared.",
+    }

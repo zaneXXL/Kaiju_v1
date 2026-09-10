@@ -12,11 +12,11 @@ if str(PROJECT_ROOT) not in sys.path:
 if str(PROJECT_ROOT / "ai_bridge") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "ai_bridge"))
 
-from cem.common import generic_performance_report
-from cem.heat_exchanger import HeatExchangerCEM, HeatExchangerSpec
+from cem_library.common import generic_performance_report
+from cem_library.heat_exchanger import HeatExchangerCEM, HeatExchangerSpec
 from geometry_client import GeometryGrpcClient
-from cem.rocket_nozzle import RocketNozzleCEM, RocketNozzleSpec
-from cem.structural import StructuralCEM, StructuralSpec
+from cem_library.rocket_nozzle import RocketNozzleCEM, RocketNozzleSpec
+from cem_library.structural import StructuralCEM, StructuralSpec
 from design_memory import build_design_memory_brief, record_design_feedback
 
 

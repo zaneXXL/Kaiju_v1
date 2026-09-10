@@ -266,7 +266,7 @@ def register(ctx) -> None:
         _ribbed_plate_simulation_bridge,
         description="Plugin bridge that estimates exposed cooling surface area for ribbed plates.",
     )
-    ctx.register_eros_tool(
+    ctx.register_caspian_tool(
         name="kaiju_plugin_ribbed_plate",
         schema=KAIJU_PLUGIN_RIBBED_PLATE_SCHEMA,
         handler=_tool_handler_async,

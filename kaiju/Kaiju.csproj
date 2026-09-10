@@ -15,9 +15,10 @@
 
   <ItemGroup>
     <Compile Include="Program.cs" />
-    <Compile Include="Server\**\*.cs" />
-    <Compile Include="Voxel\**\*.cs" />
-    <Compile Include="GeoShape\**\*.cs" />
+    <Compile Include="core\engine\**\*.cs" />
+    <Compile Include="core\solvers\**\*.cs" />
+    <Compile Include="core\kernel\**\*.cs" />
+    <Compile Include="reference_libraries\GeoShape\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>

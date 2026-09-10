@@ -70,7 +70,7 @@ class OptimizationReport:
 class AutonomousSimulationLoop:
     def __init__(self, geometry_port: int = 5050) -> None:
         self.geometry_port = geometry_port
-        self.work_root = PROJECT_ROOT / "simulation_work" / "phase3_loop"
+        self.work_root = PROJECT_ROOT / "outputs" / "simulation_results" / "phase3_loop"
         self.work_root.mkdir(parents=True, exist_ok=True)
         self._mesher = GmshBridge(self.work_root)
         self._calculix = CalculiXBridge()

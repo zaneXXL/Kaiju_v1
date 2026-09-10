@@ -39,7 +39,7 @@ class MeshDataset:
 
 class GmshBridge:
     def __init__(self, work_root: Path | None = None) -> None:
-        self.work_root = work_root or (PROJECT_ROOT / "simulation_work")
+        self.work_root = work_root or (PROJECT_ROOT / "outputs" / "simulation_results")
         self.work_root.mkdir(parents=True, exist_ok=True)
 
     def _configure_meshing(self, mesh_size_mm: float) -> None:
@@ -194,6 +194,40 @@ class GmshBridge:
             gmsh.model.geo.addVolume([surface_loop])
             gmsh.model.geo.synchronize()
             return self._finalize_mesh(msh_path, su2_path, export_su2, warnings)
+        finally:
+            gmsh.finalize()
+
+    def generate_box_proxy_mesh(
+        self,
+        bounds: tuple[float, float, float, float, float, float],
+        output_dir: str | Path,
+        mesh_size_mm: float = 12.0,
+        model_name: str = "kaiju_proxy_box",
+    ) -> MeshQualityReport:
+        """Generate a fast tetrahedral proxy mesh from a bounding box.
+
+        This is intended for smoke tests and early CEM screening where the
+        full voxel STL can contain hundreds of thousands of surface triangles.
+        Solver fidelity stays lower, but boundary/load plumbing is exercised.
+        """
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        msh_path = output_dir / f"{model_name}.msh"
+        su2_path = output_dir / f"{model_name}.su2"
+        xmin, ymin, zmin, xmax, ymax, zmax = bounds
+        dx = max(xmax - xmin, mesh_size_mm)
+        dy = max(ymax - ymin, mesh_size_mm)
+        dz = max(zmax - zmin, mesh_size_mm)
+        warnings = ["Fast proxy mesh generated from geometry bounds; not a high-fidelity tetra mesh."]
+
+        gmsh.initialize()
+        try:
+            self._configure_meshing(mesh_size_mm)
+            gmsh.model.add(model_name)
+            volume = gmsh.model.occ.addBox(xmin, ymin, zmin, dx, dy, dz)
+            gmsh.model.occ.synchronize()
+            gmsh.model.addPhysicalGroup(3, [volume], name="proxy_solid")
+            return self._finalize_mesh(msh_path, su2_path, False, warnings)
         finally:
             gmsh.finalize()
 

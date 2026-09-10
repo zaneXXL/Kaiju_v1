@@ -1,0 +1,229 @@
+.capabilities-panel {
+  min-height: 100%;
+  padding: 18px;
+  color: var(--text-strong, #eaf4ff);
+}
+
+.capabilities-hero,
+.capability-live-card,
+.capability-group,
+.capability-action-card,
+.capability-json-details {
+  border: 1px solid rgba(64, 145, 255, 0.28);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(34, 112, 255, 0.16), transparent 32%),
+    linear-gradient(145deg, rgba(8, 26, 52, 0.94), rgba(2, 9, 20, 0.96));
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34);
+}
+
+.capabilities-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  border-radius: 24px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.capabilities-hero::after {
+  content: "CEM";
+  position: absolute;
+  right: 24px;
+  bottom: -26px;
+  font-size: clamp(78px, 13vw, 170px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: rgba(64, 145, 255, 0.055);
+  pointer-events: none;
+}
+
+.capabilities-hero h2,
+.capability-live-card h3,
+.capability-group h3,
+.capability-action-card h4 {
+  margin: 0;
+  letter-spacing: 0.055em;
+}
+
+.capabilities-hero h2 {
+  font-size: clamp(24px, 3vw, 42px);
+}
+
+.capabilities-hero span,
+.capability-live-card > span,
+.capability-group header > span,
+.capability-action-card p {
+  display: block;
+  color: rgba(190, 222, 255, 0.8);
+  line-height: 1.55;
+}
+
+.capabilities-hero span {
+  max-width: 980px;
+  margin-top: 10px;
+}
+
+.capabilities-hero-actions,
+.capability-action-row,
+.capability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.capabilities-hero-actions {
+  justify-content: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.capability-live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.capability-live-card {
+  border-radius: 22px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.capability-live-card .panel-metric-grid {
+  margin-top: 12px;
+}
+
+.capability-live-card--result {
+  grid-column: span 1;
+}
+
+.capability-sim-notes {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.capability-sim-notes p {
+  margin: 0;
+  border: 1px solid rgba(91, 166, 255, 0.22);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(0, 8, 18, 0.46);
+  color: rgba(210, 232, 255, 0.84);
+}
+
+.capability-command-strip {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  padding: 8px 2px 14px;
+  scrollbar-width: thin;
+}
+
+.capability-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  border: 1px solid rgba(75, 158, 255, 0.36);
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: #9fd2ff;
+  background: rgba(5, 19, 39, 0.72);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.capability-pill[data-state="command"] {
+  color: #79b9ff;
+  border-color: rgba(49, 132, 255, 0.34);
+  background: rgba(10, 31, 66, 0.52);
+}
+
+.capability-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.capability-group {
+  border-radius: 24px;
+  padding: 16px;
+}
+
+.capability-group header {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.capability-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.capability-action-card {
+  display: grid;
+  gap: 12px;
+  align-content: space-between;
+  min-height: 180px;
+  border-radius: 20px;
+  padding: 14px;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.capability-action-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(69, 154, 255, 0.58);
+  box-shadow: 0 18px 46px rgba(28, 98, 220, 0.2);
+}
+
+.capability-action-card h4 {
+  font-size: 13px;
+}
+
+.capability-action-card p {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.capability-action-row {
+  justify-content: space-between;
+}
+
+.capability-json-details {
+  margin-top: 14px;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.capability-json-details summary {
+  cursor: pointer;
+  color: #9fd2ff;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.capability-json-details .panel-json {
+  max-height: 360px;
+  overflow: auto;
+}
+
+@media (max-width: 1180px) {
+  .capabilities-hero,
+  .capability-live-grid,
+  .capability-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .capabilities-hero-actions {
+    justify-content: flex-start;
+  }
+}

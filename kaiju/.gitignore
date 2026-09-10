@@ -71,3 +71,7 @@ gui/phase6_visibility_probe.png
 coverage/
 htmlcov/
 test-results/
+gui/test-results/
+gui/playwright-report/
+tests/reports/
+tests/artifacts/

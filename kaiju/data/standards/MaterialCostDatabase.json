@@ -1,0 +1,17 @@
+{
+  "schema": "kaiju.material_cost_database.v1",
+  "currency": "USD",
+  "default_usd_per_kg": 12.0,
+  "materials": {
+    "aluminum_6061": 7.5,
+    "aluminum_7075": 10.5,
+    "alsi10mg": 38.0,
+    "ti6al4v": 120.0,
+    "ss316l": 18.0,
+    "inconel_718": 165.0,
+    "carbon_peek": 310.0,
+    "pla": 24.0,
+    "abs": 18.0,
+    "nylon_pa12": 68.0
+  }
+}

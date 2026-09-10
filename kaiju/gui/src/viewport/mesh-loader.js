@@ -12,7 +12,49 @@ function buildGeometry(mesh) {
   return geometry;
 }
 
-function createMaterial(theme) {
+export const globalClippingPlanes = [];
+
+export const SCALAR_PALETTES = {
+  viridis: [[0.267, 0.005, 0.329], [0.283, 0.141, 0.458], [0.254, 0.265, 0.530], [0.207, 0.372, 0.553], [0.164, 0.471, 0.558], [0.128, 0.567, 0.551], [0.135, 0.659, 0.518], [0.267, 0.749, 0.441], [0.478, 0.821, 0.318], [0.741, 0.873, 0.150]],
+  rainbow: [[0.2, 0.2, 1.0], [0.0, 0.8, 1.0], [0.0, 0.9, 0.2], [1.0, 0.9, 0.0], [1.0, 0.25, 0.0]],
+  thermal: [[0.05, 0.04, 0.12], [0.25, 0.05, 0.35], [0.75, 0.08, 0.16], [1.0, 0.48, 0.04], [1.0, 0.92, 0.35]]
+};
+
+export function scalarToColor(value, palette = "viridis") {
+  const stops = SCALAR_PALETTES[palette] ?? SCALAR_PALETTES.viridis;
+  const t = Math.max(0, Math.min(1, Number(value) || 0));
+  const scaled = t * (stops.length - 1);
+  const index = Math.min(stops.length - 2, Math.floor(scaled));
+  const local = scaled - index;
+  const a = stops[index];
+  const b = stops[index + 1];
+  return new THREE.Color(
+    a[0] + (b[0] - a[0]) * local,
+    a[1] + (b[1] - a[1]) * local,
+    a[2] + (b[2] - a[2]) * local
+  );
+}
+
+export function applyScalarColors(geometry, scalars = [], palette = "viridis") {
+  const positions = geometry.getAttribute("position");
+  const count = positions?.count ?? 0;
+  if (!count || !Array.isArray(scalars) || scalars.length === 0) return false;
+  const values = scalars.slice(0, count).map(Number).filter(Number.isFinite);
+  if (!values.length) return false;
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(max - min, 1e-9);
+  const colors = [];
+  for (let i = 0; i < count; i++) {
+    const raw = Number(scalars[i] ?? scalars[scalars.length - 1] ?? min);
+    const color = scalarToColor((raw - min) / span, palette);
+    colors.push(color.r, color.g, color.b);
+  }
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  return true;
+}
+
+function createMaterial(theme, vertexColors = false) {
   const isDark = theme === "dark";
   return new THREE.MeshPhysicalMaterial({
     color: isDark ? 0xa2d1ff : 0xb8c7d9,
@@ -22,7 +64,9 @@ function createMaterial(theme) {
     clearcoat: 0.2,
     clearcoatRoughness: 0.35,
     sheen: 0.2,
-    sheenColor: new THREE.Color(isDark ? 0x4d7db1 : 0xe7eff8)
+    sheenColor: new THREE.Color(isDark ? 0x4d7db1 : 0xe7eff8),
+    clippingPlanes: globalClippingPlanes,
+    vertexColors
   });
 }
 
@@ -36,7 +80,9 @@ function createEdgeMaterial(theme) {
 
 export function createShapeObject(payload, theme = "light") {
   const geometry = buildGeometry(payload.mesh);
-  const material = createMaterial(theme);
+  const scalars = payload.scalarField || payload.scalar_field || payload.mesh?.scalarField || payload.mesh?.scalars || [];
+  const hasScalars = applyScalarColors(geometry, scalars, payload.palette || "viridis");
+  const material = createMaterial(theme, hasScalars);
   const mesh = new THREE.Mesh(geometry, material);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
@@ -64,12 +110,20 @@ export function updateShapeObject(group, payload, theme = "light") {
   wire.material.dispose();
 
   const geometry = buildGeometry(payload.mesh);
+  const scalars = payload.scalarField || payload.scalar_field || payload.mesh?.scalarField || payload.mesh?.scalars || [];
+  const hasScalars = applyScalarColors(geometry, scalars, payload.palette || "viridis");
   mesh.geometry = geometry;
   mesh.material.dispose();
-  mesh.material = createMaterial(theme);
+  mesh.material = createMaterial(theme, hasScalars);
   wire.geometry = new THREE.EdgesGeometry(geometry, 32);
   wire.material = createEdgeMaterial(theme);
   group.userData.label = payload.label;
+}
+
+export function setWireframeOverlay(group, enabled = true) {
+  if (group?.userData?.wire) {
+    group.userData.wire.visible = !!enabled;
+  }
 }
 
 export function setShapeSelection(group, isSelected, theme = "light") {

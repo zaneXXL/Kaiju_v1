@@ -1,0 +1,279 @@
+/* Final button layer.
+   One clean source of truth for KAIJU's dark translucent navy controls. */
+:root {
+  --btn-navy-0: rgba(1, 5, 13, .78);
+  --btn-navy-1: rgba(4, 14, 32, .76);
+  --btn-navy-2: rgba(7, 27, 66, .72);
+  --btn-navy-3: rgba(10, 42, 104, .74);
+  --btn-blue: #1d6cff;
+  --btn-blue-deep: #1554d1;
+  --btn-blue-soft: #78aaff;
+  --btn-blue-hot: #8fbdff;
+  --btn-blue-muted: #58739d;
+  --btn-border: rgba(29, 108, 255, .26);
+  --btn-border-hover: rgba(29, 108, 255, .46);
+  --btn-border-active: rgba(29, 108, 255, .58);
+  --btn-glow: rgba(29, 108, 255, .18);
+  --btn-glow-active: rgba(29, 108, 255, .30);
+}
+
+button:not(.tool-detail-backdrop),
+.mod-btn,
+.tb-btn,
+.vp-mode-btn,
+.vp-pill-btn,
+.icon-button,
+.auth-primary-button,
+.auth-secondary-button,
+.auth-ghost-button,
+.action-button,
+.ghost-button,
+.tonal-button,
+.strip-btn,
+.suggestion-button,
+.rtab,
+.mini-button,
+.tree-eye-toggle,
+.send-icon-button,
+.asset-upload-button,
+.asset-clear-button,
+.provider-card-action,
+.settings-nav-button,
+.panel-launch-card,
+.panel-button,
+.panel-mic-button,
+.provider-card-pill,
+.auth-provider-pill,
+.hub-pill,
+.tool-card-state,
+.tool-detail-state,
+.smart-tool-tabs button,
+.smart-tool-actions button,
+.reference-cem-tabs button,
+.model-tree-reveal-toggle,
+.workspace-menu-trigger {
+  color: var(--btn-blue-soft) !important;
+  border-color: var(--btn-border) !important;
+  background:
+    radial-gradient(circle at 34% 0%, rgba(29, 108, 255, .10), transparent 42%),
+    linear-gradient(180deg, var(--btn-navy-1), var(--btn-navy-0)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(29, 108, 255, .14),
+    inset 0 -1px 0 rgba(21, 84, 209, .12),
+    0 0 0 1px rgba(29, 108, 255, .05),
+    0 0 10px var(--btn-glow),
+    0 8px 18px rgba(0, 0, 0, .22) !important;
+  text-shadow: 0 0 8px rgba(29, 108, 255, .20) !important;
+  transform: none !important;
+  transition:
+    color .16s ease,
+    border-color .16s ease,
+    background .16s ease,
+    box-shadow .16s ease,
+    opacity .16s ease !important;
+}
+
+button:not(.tool-detail-backdrop):not(:disabled):hover,
+.mod-btn:not(:disabled):hover,
+.tb-btn:not(:disabled):hover,
+.vp-mode-btn:not(:disabled):hover,
+.vp-pill-btn:not(:disabled):hover,
+.icon-button:not(:disabled):hover,
+.auth-primary-button:not(:disabled):hover,
+.auth-secondary-button:not(:disabled):hover,
+.auth-ghost-button:not(:disabled):hover,
+.action-button:not(:disabled):hover,
+.ghost-button:not(:disabled):hover,
+.tonal-button:not(:disabled):hover,
+.strip-btn:not(:disabled):hover,
+.suggestion-button:not(:disabled):hover,
+.rtab:not(:disabled):hover,
+.mini-button:not(:disabled):hover,
+.tree-eye-toggle:not(:disabled):hover,
+.send-icon-button:not(:disabled):hover,
+.asset-upload-button:not(:disabled):hover,
+.asset-clear-button:not(:disabled):hover,
+.provider-card-action:not(:disabled):hover,
+.settings-nav-button:not(:disabled):hover,
+.panel-launch-card:not(:disabled):hover,
+.panel-button:not(:disabled):hover,
+.panel-mic-button:not(:disabled):hover,
+.smart-tool-tabs button:not(:disabled):hover,
+.smart-tool-actions button:not(:disabled):hover,
+.reference-cem-tabs button:not(:disabled):hover,
+.workspace-menu-trigger:not(:disabled):hover {
+  color: var(--btn-blue-hot) !important;
+  border-color: var(--btn-border-hover) !important;
+  background:
+    radial-gradient(circle at 34% 0%, rgba(29, 108, 255, .16), transparent 42%),
+    linear-gradient(180deg, rgba(9, 37, 82, .80), rgba(3, 12, 31, .84)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(29, 108, 255, .20),
+    inset 0 -1px 0 rgba(21, 84, 209, .16),
+    0 0 0 1px rgba(29, 108, 255, .09),
+    0 0 16px rgba(29, 108, 255, .24),
+    0 12px 28px rgba(0, 0, 0, .28) !important;
+  transform: none !important;
+}
+
+button:not(.tool-detail-backdrop).active,
+button:not(.tool-detail-backdrop)[aria-pressed="true"],
+button:not(.tool-detail-backdrop)[data-state="on"],
+button:not(.tool-detail-backdrop).is-active,
+button:not(.tool-detail-backdrop).is-selected,
+.mod-btn.active,
+.tb-btn.active,
+.tb-btn.tb-primary,
+.tb-btn.tb-toggle[aria-pressed="true"],
+.vp-mode-btn.active,
+.vp-pill-btn.active,
+.icon-button.active,
+.icon-button[data-state="on"],
+.auth-primary-button,
+.action-button,
+.tonal-button.active,
+.tonal-button[aria-pressed="true"],
+.toolbar-card .tonal-button.active,
+.toolbar-card .tonal-button[aria-pressed="true"],
+.ghost-button.primary,
+.ghost-button.smart-primary,
+.strip-btn.active,
+.rtab.active,
+.send-icon-button,
+.asset-upload-button,
+.provider-card-action,
+.provider-card-pill.is-connected,
+.provider-card-pill.is-current,
+.hub-pill.is-enabled,
+.settings-nav-button.is-active,
+.smart-tool-tabs button.active,
+.reference-cem-tabs button.active,
+.panel-button.primary,
+.panel-launch-card.active,
+body[data-route="settings"] .provider-model-row.is-current .auth-secondary-button,
+body[data-route="auth"] .auth-provider-card[aria-pressed="true"] .auth-provider-pill,
+body[data-route="auth"] .auth-provider-card.is-selected .auth-provider-pill,
+body[data-route="settings"] .provider-card[aria-pressed="true"] .provider-card-pill,
+body[data-route="settings"] .provider-card.is-selected .provider-card-pill {
+  color: #93bcff !important;
+  border-color: var(--btn-border-active) !important;
+  background:
+    radial-gradient(circle at 34% 0%, rgba(29, 108, 255, .22), transparent 40%),
+    linear-gradient(180deg, rgba(13, 54, 126, .84), rgba(8, 35, 86, .82) 48%, rgba(4, 20, 55, .84)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(51, 132, 255, .22),
+    inset 0 -1px 0 rgba(11, 44, 102, .20),
+    0 0 0 1px rgba(29, 108, 255, .12),
+    0 0 18px var(--btn-glow-active),
+    0 12px 30px rgba(0, 0, 0, .32) !important;
+  text-shadow: 0 0 10px rgba(29, 108, 255, .30) !important;
+}
+
+button:not(.tool-detail-backdrop):disabled {
+  color: var(--btn-blue-muted) !important;
+  border-color: rgba(29, 108, 255, .14) !important;
+  background:
+    linear-gradient(180deg, rgba(5, 18, 40, .48), rgba(1, 5, 13, .60)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(29, 108, 255, .07),
+    0 0 8px rgba(29, 108, 255, .08) !important;
+  cursor: not-allowed;
+  opacity: .58;
+  text-shadow: none !important;
+}
+
+body[data-route="workspace"] .vp-mode-group,
+body[data-route="workspace"] .vp-pill-group,
+:root[data-theme="light"] body[data-route="workspace"] .vp-mode-group,
+:root[data-theme="light"] body[data-route="workspace"] .vp-pill-group {
+  border-color: rgba(29, 108, 255, .18) !important;
+  background:
+    linear-gradient(180deg, rgba(4, 13, 29, .76), rgba(1, 5, 13, .82)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(29, 108, 255, .10),
+    0 10px 22px rgba(0, 0, 0, .30) !important;
+}
+
+body[data-route="workspace"] .vp-mode-btn,
+body[data-route="workspace"] .vp-pill-btn {
+  color: var(--btn-blue-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body[data-route="workspace"] .vp-mode-btn:hover,
+body[data-route="workspace"] .vp-pill-btn:hover {
+  color: var(--btn-blue-soft) !important;
+  background: rgba(29, 108, 255, .10) !important;
+}
+
+body[data-route="workspace"] .vp-mode-btn.active,
+body[data-route="workspace"] .vp-pill-btn.active {
+  color: #8fbdff !important;
+  background:
+    linear-gradient(180deg, rgba(13, 54, 126, .86), rgba(8, 35, 86, .84)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(51, 132, 255, .22),
+    0 0 0 1px rgba(29, 108, 255, .10),
+    0 0 14px rgba(29, 108, 255, .30) !important;
+}
+
+/* The right AI rail is vertically centered with transform, so never apply
+   generic press/hover motion to it. */
+body[data-route="workspace"] .right-collapse-toggle,
+body[data-route="workspace"].right-panel-collapsed .right-collapse-toggle,
+body[data-route="workspace"] .right-collapse-toggle:hover,
+body[data-route="workspace"] .right-collapse-toggle:active,
+body[data-route="workspace"].right-panel-collapsed .right-collapse-toggle:hover,
+body[data-route="workspace"].right-panel-collapsed .right-collapse-toggle:active {
+  color: var(--btn-blue-soft) !important;
+  border-color: rgba(29, 108, 255, .30) !important;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(29, 108, 255, .14), transparent 40%),
+    linear-gradient(180deg, rgba(8, 35, 86, .76), rgba(13, 54, 126, .78) 50%, rgba(3, 14, 36, .82)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(51, 132, 255, .20),
+    0 0 0 1px rgba(29, 108, 255, .08),
+    0 0 16px rgba(29, 108, 255, .22),
+    0 14px 34px rgba(0, 0, 0, .34) !important;
+  transform: translateY(-50%) !important;
+}
+
+body[data-route="workspace"] .right-collapse-toggle span {
+  color: var(--btn-blue-soft) !important;
+  text-shadow: 0 0 10px rgba(29, 108, 255, .42) !important;
+}
+
+/* Keep the model tree as a HUD overlay, not a card sitting on top of
+   the viewport. The tree title stays; the old Assembly chip/background
+   is intentionally removed. */
+body[data-route="workspace"] #model-tree-panel .panel-eyebrow {
+  display: none !important;
+}
+
+body[data-route="workspace"] .left-panel,
+body[data-route="workspace"] #model-tree-panel,
+body[data-route="workspace"] #model-tree-panel .panel-header,
+body[data-route="workspace"] .model-tree {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body[data-route="workspace"] #model-tree-panel .panel-header h2 {
+  color: #89b8ff !important;
+  text-shadow: none !important;
+}
+
+body[data-route="workspace"] .tree-row {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body[data-route="workspace"] .tree-row:hover,
+body[data-route="workspace"] .tree-row[data-selected="true"] {
+  background: rgba(6, 22, 52, .18) !important;
+  border-color: rgba(29, 108, 255, .28) !important;
+  box-shadow: none !important;
+}

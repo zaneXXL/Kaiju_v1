@@ -1,0 +1,216 @@
+.reference-cem-panel {
+  min-height: 100%;
+  padding: 18px;
+  color: var(--text-strong, #eaf4ff);
+}
+
+.reference-cem-header,
+.reference-cem-card,
+.reference-cem-tabs button {
+  border: 1px solid rgba(85, 158, 255, 0.26);
+  background:
+    linear-gradient(145deg, rgba(11, 30, 56, 0.94), rgba(3, 11, 23, 0.94)),
+    rgba(5, 15, 30, 0.88);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
+}
+
+.reference-cem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-radius: 24px;
+  padding: 18px 20px;
+}
+
+.reference-cem-header h2,
+.reference-cem-card-title h3,
+.reference-cem-output h3 {
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+.reference-cem-header span {
+  display: block;
+  margin-top: 8px;
+  max-width: 900px;
+  color: rgba(184, 218, 255, 0.78);
+  line-height: 1.55;
+}
+
+.reference-cem-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.reference-cem-tabs button {
+  cursor: pointer;
+  border-radius: 18px;
+  padding: 12px 14px;
+  color: rgba(198, 222, 255, 0.78);
+  text-align: left;
+}
+
+.reference-cem-tabs button strong,
+.reference-cem-tabs button span {
+  display: block;
+}
+
+.reference-cem-tabs button strong {
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.reference-cem-tabs button span {
+  margin-top: 5px;
+  font-size: 10px;
+  color: rgba(127, 187, 255, 0.7);
+}
+
+.reference-cem-tabs button.active {
+  border-color: rgba(98, 170, 255, 0.78);
+  background: linear-gradient(135deg, rgba(76, 152, 255, 0.88), rgba(29, 97, 198, 0.82));
+  color: white;
+  box-shadow: 0 0 0 1px rgba(162, 207, 255, 0.18), 0 18px 40px rgba(36, 109, 238, 0.34);
+}
+
+.reference-cem-tabs button.active span {
+  color: rgba(232, 245, 255, 0.84);
+}
+
+.reference-cem-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(420px, 1.2fr);
+  gap: 14px;
+}
+
+.reference-cem-card {
+  border-radius: 24px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.reference-cem-card-title p {
+  margin: 0 0 6px;
+  color: #7fc0ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.reference-cem-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.reference-cem-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.reference-cem-field span {
+  color: #8bc5ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.reference-cem-field input,
+.reference-cem-field select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(94, 166, 255, 0.36);
+  border-radius: 14px;
+  background: rgba(2, 10, 21, 0.9);
+  color: #eef7ff;
+  padding: 11px 12px;
+  outline: none;
+}
+
+.reference-cem-field input:focus,
+.reference-cem-field select:focus {
+  border-color: rgba(104, 184, 255, 0.86);
+  box-shadow: 0 0 0 3px rgba(42, 132, 255, 0.24);
+}
+
+.reference-cem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.reference-cem-output {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.reference-cem-visual {
+  min-height: 220px;
+  border: 1px solid rgba(91, 158, 255, 0.22);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(42, 132, 255, 0.22), transparent 34%),
+    linear-gradient(180deg, rgba(4, 18, 36, 0.72), rgba(0, 5, 12, 0.92));
+  display: grid;
+  place-items: center;
+}
+
+.reference-cem-svg {
+  width: min(100%, 560px);
+  height: 220px;
+  overflow: visible;
+}
+
+.reference-cem-svg path,
+.reference-cem-svg polyline,
+.reference-cem-svg line,
+.reference-cem-svg circle,
+.reference-cem-svg rect {
+  fill: none;
+  stroke: rgba(143, 197, 255, 0.92);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 8px rgba(35, 119, 255, 0.38));
+}
+
+.reference-cem-svg .alt {
+  stroke: rgba(39, 232, 174, 0.9);
+}
+
+.reference-cem-output details {
+  border: 1px solid rgba(91, 158, 255, 0.22);
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(0, 8, 18, 0.62);
+}
+
+.reference-cem-output summary {
+  cursor: pointer;
+  color: #9ed0ff;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reference-cem-output .panel-json {
+  max-height: 260px;
+  overflow: auto;
+}
+
+@media (max-width: 980px) {
+  .reference-cem-tabs,
+  .reference-cem-layout,
+  .reference-cem-fields {
+    grid-template-columns: 1fr;
+  }
+}

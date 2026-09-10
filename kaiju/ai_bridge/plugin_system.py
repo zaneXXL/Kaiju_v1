@@ -49,8 +49,8 @@ class LoadedPlugin:
     tpms_types: list[str] = field(default_factory=list)
     cems: list[str] = field(default_factory=list)
     simulation_bridges: list[str] = field(default_factory=list)
-    eros_tools: list[str] = field(default_factory=list)
-    pending_eros_tools: list[dict[str, Any]] = field(default_factory=list)
+    caspian_tools: list[str] = field(default_factory=list)
+    pending_caspian_tools: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -63,21 +63,21 @@ class LoadedPlugin:
             "tpms_types": list(self.tpms_types),
             "cems": list(self.cems),
             "simulation_bridges": list(self.simulation_bridges),
-            "eros_tools": list(self.eros_tools),
-            "pending_eros_tools": [
+            "caspian_tools": list(self.caspian_tools),
+            "pending_caspian_tools": [
                 {
                     "name": item.get("name", ""),
                     "toolset": item.get("toolset", ""),
                 }
-                for item in self.pending_eros_tools
+                for item in self.pending_caspian_tools
             ],
         }
 
 
 class PluginContext:
-    def __init__(self, loaded_plugin: LoadedPlugin, eros_registry: Any | None = None) -> None:
+    def __init__(self, loaded_plugin: LoadedPlugin, caspian_registry: Any | None = None) -> None:
         self.plugin = loaded_plugin
-        self.eros_registry = eros_registry
+        self.caspian_registry = caspian_registry
 
     @property
     def manifest(self) -> PluginManifest:
@@ -158,7 +158,7 @@ class PluginContext:
         if normalized not in self.plugin.simulation_bridges:
             self.plugin.simulation_bridges.append(normalized)
 
-    def register_eros_tool(
+    def register_caspian_tool(
         self,
         *,
         name: str,
@@ -171,8 +171,8 @@ class PluginContext:
         emoji: str = "CAD",
         max_result_size_chars: int | float | None = None,
     ) -> None:
-        if self.eros_registry is None:
-            self.plugin.pending_eros_tools.append(
+        if self.caspian_registry is None:
+            self.plugin.pending_caspian_tools.append(
                 {
                     "name": name,
                     "schema": schema,
@@ -186,7 +186,7 @@ class PluginContext:
                 }
             )
             return
-        self.eros_registry.register(
+        self.caspian_registry.register(
             name=name,
             toolset=toolset or self.manifest.toolset or "kaiju-cad",
             schema=schema,
@@ -197,13 +197,13 @@ class PluginContext:
             emoji=emoji,
             max_result_size_chars=max_result_size_chars,
         )
-        if name not in self.plugin.eros_tools:
-            self.plugin.eros_tools.append(name)
+        if name not in self.plugin.caspian_tools:
+            self.plugin.caspian_tools.append(name)
 
 
-def _materialize_pending_eros_tools(plugin: LoadedPlugin, eros_registry: Any) -> None:
-    for item in list(plugin.pending_eros_tools):
-        eros_registry.register(
+def _materialize_pending_caspian_tools(plugin: LoadedPlugin, caspian_registry: Any) -> None:
+    for item in list(plugin.pending_caspian_tools):
+        caspian_registry.register(
             name=item["name"],
             toolset=item["toolset"],
             schema=item["schema"],
@@ -214,14 +214,14 @@ def _materialize_pending_eros_tools(plugin: LoadedPlugin, eros_registry: Any) ->
             emoji=item.get("emoji", "CAD"),
             max_result_size_chars=item.get("max_result_size_chars"),
         )
-        if item["name"] not in plugin.eros_tools:
-            plugin.eros_tools.append(item["name"])
-    plugin.pending_eros_tools.clear()
+        if item["name"] not in plugin.caspian_tools:
+            plugin.caspian_tools.append(item["name"])
+    plugin.pending_caspian_tools.clear()
 
     def register_toolset_alias(self, alias: str, toolset: str) -> None:
-        if self.eros_registry is None:
-            raise RuntimeError("Eros registry is not available while loading Kaiju plugins.")
-        self.eros_registry.register_toolset_alias(alias, toolset)
+        if self.caspian_registry is None:
+            raise RuntimeError("Caspian registry is not available while loading Kaiju plugins.")
+        self.caspian_registry.register_toolset_alias(alias, toolset)
 
 
 _PLUGIN_LOCK = threading.Lock()
@@ -277,7 +277,7 @@ def _import_plugin_module(plugin_name: str, module_path: Path):
 def load_kaiju_plugins(
     plugin_root: str | Path | None = None,
     *,
-    eros_registry: Any | None = None,
+    caspian_registry: Any | None = None,
 ) -> dict[str, Any]:
     global _PLUGIN_LOAD_COMPLETE
 
@@ -286,20 +286,20 @@ def load_kaiju_plugins(
 
     with _PLUGIN_LOCK:
         if _PLUGIN_LOAD_COMPLETE and _LOADED_PLUGINS:
-            if eros_registry is not None:
+            if caspian_registry is not None:
                 for plugin in _LOADED_PLUGINS.values():
                     if plugin.status != "loaded":
                         continue
-                    if plugin.pending_eros_tools:
-                        _materialize_pending_eros_tools(plugin, eros_registry)
-                    if plugin.eros_tools:
+                    if plugin.pending_caspian_tools:
+                        _materialize_pending_caspian_tools(plugin, caspian_registry)
+                    if plugin.caspian_tools:
                         continue
                     module_path = Path(plugin.plugin_dir) / plugin.manifest.module
                     try:
                         module = _import_plugin_module(plugin.manifest.name, module_path)
                         register_fn = getattr(module, plugin.manifest.entrypoint, None)
                         if callable(register_fn):
-                            register_fn(PluginContext(plugin, eros_registry=eros_registry))
+                            register_fn(PluginContext(plugin, caspian_registry=caspian_registry))
                     except Exception as exc:
                         plugin.status = "error"
                         plugin.error = f"{type(exc).__name__}: {exc}"
@@ -329,7 +329,7 @@ def load_kaiju_plugins(
                     raise AttributeError(
                         f"Plugin '{manifest.name}' does not expose callable entrypoint '{manifest.entrypoint}'."
                     )
-                register_fn(PluginContext(plugin, eros_registry=eros_registry))
+                register_fn(PluginContext(plugin, caspian_registry=caspian_registry))
                 plugin.status = "loaded"
             except Exception as exc:
                 plugin.status = "error"
@@ -380,3 +380,180 @@ def get_plugin_simulation_bridge(name: str) -> Callable[..., Any] | None:
 
 def list_plugin_tpms_types() -> list[str]:
     return sorted(_PLUGIN_TPMS_TYPES.keys())
+
+
+def reload_kaiju_plugins(
+    plugin_root: str | Path | None = None,
+    *,
+    caspian_registry: Any | None = None,
+) -> dict[str, Any]:
+    global _PLUGIN_LOAD_COMPLETE
+    with _PLUGIN_LOCK:
+        _PLUGIN_CEMS.clear()
+        _PLUGIN_SIMULATION_BRIDGES.clear()
+        _PLUGIN_TPMS_TYPES.clear()
+        
+        for key, plugin in list(_LOADED_PLUGINS.items()):
+            import_name = f"kaiju_plugin_{plugin.manifest.name.replace('-', '_')}"
+            if import_name in sys.modules:
+                del sys.modules[import_name]
+        
+        _LOADED_PLUGINS.clear()
+        _PLUGIN_LOAD_COMPLETE = False
+    
+    return load_kaiju_plugins(plugin_root, caspian_registry=caspian_registry)
+
+
+import os
+
+_LAST_WATCH_TIME = 0.0
+_WATCHER_THREAD = None
+
+def _watch_plugins_loop(root: Path, caspian_registry: Any | None):
+    global _LAST_WATCH_TIME
+    import time
+    while True:
+        try:
+            time.sleep(2.0)
+            max_mtime = 0.0
+            for p in root.rglob("*"):
+                if p.is_file() and p.suffix in [".py", ".yaml", ".yml"]:
+                    try:
+                        max_mtime = max(max_mtime, p.stat().st_mtime)
+                    except Exception:
+                        pass
+            if max_mtime > _LAST_WATCH_TIME:
+                _LAST_WATCH_TIME = max_mtime
+                print(f"[PluginSystem] Mod detected. Hot-reloading plugins...")
+                reload_kaiju_plugins(root, caspian_registry=caspian_registry)
+        except Exception:
+            pass
+
+def start_plugins_watcher(plugin_root: str | Path | None = None, *, caspian_registry: Any | None = None):
+    global _WATCHER_THREAD, _LAST_WATCH_TIME
+    root = Path(plugin_root or PLUGIN_ROOT).resolve()
+    if _WATCHER_THREAD is not None:
+        return
+    
+    max_mtime = 0.0
+    for p in root.rglob("*"):
+        if p.is_file() and p.suffix in [".py", ".yaml", ".yml"]:
+            try:
+                max_mtime = max(max_mtime, p.stat().st_mtime)
+            except Exception:
+                pass
+    _LAST_WATCH_TIME = max_mtime
+    
+    _WATCHER_THREAD = threading.Thread(target=_watch_plugins_loop, args=(root, caspian_registry), daemon=True)
+    _WATCHER_THREAD.start()
+
+
+def create_plugin_boilerplate(plugin_name: str, target_dir: Path | None = None) -> bool:
+    name_clean = str(plugin_name or "").strip().lower().replace(" ", "_").replace("-", "_")
+    if not name_clean:
+        return False
+    
+    p_dir = Path(target_dir or PLUGIN_ROOT) / name_clean
+    p_dir.mkdir(parents=True, exist_ok=True)
+    
+    manifest_content = f"""name: {name_clean}
+version: 0.1.0
+description: Community template for {name_clean} custom computational engineering tools.
+module: __init__.py
+entrypoint: register
+toolset: kaiju-cad
+enabled: true
+"""
+    (p_dir / "plugin.yaml").write_text(manifest_content, encoding="utf-8")
+    
+    init_content = f"""\"\"\"
+Boilerplate template for community plugins.
+\"\"\"
+from typing import Any
+
+def _custom_compiler(di) -> list[dict[str, Any]]:
+    thickness = di.getf("thickness", 3.0)
+    label = di.label or "Boilerplate Part"
+    return [
+        {{
+            "type": "shape.box",
+            "params": {{
+                "length_mm": 50.0,
+                "width_mm": 50.0,
+                "depth_mm": thickness,
+                "center": {{"x": 0, "y": 0, "z": thickness / 2.0}},
+                "label": label
+            }}
+        }}
+    ]
+
+def register(ctx) -> None:
+    ctx.register_diir_compiler(
+        "{name_clean}_component",
+        _custom_compiler,
+        aliases=["{name_clean}"],
+        description="A template component generated by {name_clean} plugin."
+    )
+    
+    ctx.register_tpms_type(
+        "{name_clean}_tpms",
+        description="Boilerplate TPMS structure."
+    )
+    
+    ctx.register_cem(
+        "{name_clean}_cem",
+        lambda **kw: {{"success": True, "status": "completed"}},
+        description="Specialized Computational Engineering Model template."
+    )
+"""
+    (p_dir / "__init__.py").write_text(init_content, encoding="utf-8")
+    
+    readme_content = f"""# {name_clean} Plugin
+
+Community computational engineering extension for the Kaiju LCEM.
+
+## Registered Extensions
+- **DIIR Compiler**: `{name_clean}_component` (procedural box recipe)
+- **TPMS Family**: `{name_clean}_tpms`
+- **CEM Module**: `{name_clean}_cem`
+"""
+    (p_dir / "README.md").write_text(readme_content, encoding="utf-8")
+    return True
+
+
+import base64
+import io
+import zipfile
+
+def install_plugin_from_zip_b64(b64_str: str, target_dir: Path | None = None) -> bool:
+    try:
+        raw_bytes = base64.b64decode(b64_str)
+        zip_mem = io.BytesIO(raw_bytes)
+        dest = Path(target_dir or PLUGIN_ROOT).resolve()
+        
+        with zipfile.ZipFile(zip_mem) as z:
+            has_manifest = any(
+                name.endswith("plugin.yaml") or name.endswith("plugin.yml")
+                for name in z.namelist()
+            )
+            if not has_manifest:
+                raise ValueError("Missing plugin.yaml manifest in zip package.")
+            
+            z.extractall(dest)
+        return True
+    except Exception as exc:
+        print(f"[PluginSystem] Install failed: {exc}")
+        return False
+
+
+def plugin_sdk_manifest(name: str = "kaiju_plugin", capabilities: list[str] | None = None) -> dict[str, Any]:
+    clean = str(name or "kaiju_plugin").strip().lower().replace(" ", "_").replace("-", "_")
+    return {
+        "schema": "kaiju.plugin.sdk.v2",
+        "name": clean,
+        "version": "0.1.0",
+        "entry": "plugin.py",
+        "capabilities": capabilities or ["diir_compiler", "cem_template", "simulation_bridge", "material_database"],
+        "files": ["plugin.yaml", "plugin.py", "README.md"],
+        "summary": f"Plugin SDK manifest ready for {clean}.",
+    }
